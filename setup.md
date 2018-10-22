@@ -138,20 +138,6 @@ sudo apt install make python3 python3-dev python3-pip sqlite3 mariadb-server lib
 
 ### Instructions
 
-Developming hknweb requires pipenv, which will manage the Python virtualenv, selecting the correct Python version, and installing all dependencies.
-
-On systems with sudo (root) privileges, you can run
-
-$ pip install pipenv
-
-For systems without sudo privileges, the following will work:
-
-$ make setup
-
-which will also install the Python dev environment (Python dependencies, a virtualenv). Without sudo privileges, you will need to add the binary location to your PATH variable. On Linux, this is ~/.local/bin, and on Windows, this is AppData\Roaming\Python\bin.
-
-$ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
-
 ### Database setup
 
 You will need to manually setup MySQL / MariaDB, by creating a user and database for development.
@@ -177,7 +163,27 @@ Exit the shell with `exit`. (I can't remember.)
 
 ### Python setup
 
-Enter your cloned repository from the terminal, and run:
+Developming hknweb requires pipenv, which will manage the Python virtualenv, selecting the correct Python version, and installing all dependencies.
+
+On systems with sudo (root) privileges, you can run
+```sh
+pip install pipenv
+```
+
+For systems without sudo privileges, the following will work:
+```sh
+make setup
+```
+
+which will also install the Python dev environment (Python dependencies, a virtualenv). Without sudo privileges, you will need to add the binary location to your PATH variable. On Linux, this is ~/.local/bin, and on Windows, this is AppData\Roaming\Python\bin.
+
+```sh
+echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
+```
+
+#### I don't trust you
+
+If you're gunning it alone, and won't take no instructions from a Makefile, you can run:
 ```sh
 pipenv --three
 ```
