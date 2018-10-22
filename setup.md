@@ -1,0 +1,201 @@
+# Setup
+
+Web development is fiendishly complex. There is code, tools for managing code, and tools for managing tools.
+
+You have two options to setup your computer to develop on the website: the easy way, or the hard way.
+
+## The Easy Way
+
+You don't know what you are doing, but want to work quickly.
+
+### Dependencies
+
+Install [Git][git] (or the [Github client][github]), [VirtualBox][vbox] and [Vagrant][vagrant].
+
+VirtualBox will allow you to run a *virtual machine* on your computer. We use this to run a
+Linux machine, which will allow us to install libraries and tools more easily in a controlled
+environment.
+
+Vagrant does this installation: creating a (small) virtual machine with the right version of Linux,
+installing the right Python tools, setting up the database, and installing the project libraries.
+
+### Instructions
+
+Once you've installed these two programs, clone the repository to your computer:
+
+```sh
+git clone https://github.com/compserv/hknweb
+```
+
+Then, with a terminal, `cd` into your newly cloned repository and run Vagrant:
+
+```sh
+cd hknweb
+vagrant up
+```
+
+This will download the virtual machine, turn it on, then set it up. You will only need to
+wait for setup once; in the future, you may turn it on with `vagrant up` and it will already
+be setup.
+
+Once the machine has booted, it will run in the background on your computer. To access the
+machine, you may `ssh` in, just as you might access the Berkeley lab machines:
+
+```
+vagrant ssh
+```
+
+To turn off the virtual machine, run
+
+```
+vagrant halt
+```
+
+which will attempt to safely shutdown the virtual machine, or kill it otherwise.
+
+### Developing
+
+When you `ssh` into your machine, you may access the files with:
+```
+cd /home/vagrant/hknweb
+```
+
+This folder in the virtual machine is synced with the copy on your computer: edits in one will be instantly transferred to the other. This means you can edit your computer's copy normally with Sublime Text (or some other editor / IDE), and run commands through your terminal's ssh.
+
+You will need to activate the Python environment, however:
+
+```
+pipenv shell
+```
+
+During setup, we installed the Python dependencies in a special project-only folder, using [pipenv][pipenv]. To instruct Python to load these libraries, running this will load special environment variables telling Python to search this folder first.
+
+If you get weird errors in development, saying something like:
+
+```
+$ python ./manage.py runserver
+Traceback (most recent call last):
+  File "./manage.py", line 8, in <module>
+    from django.core.management import execute_from_command_line
+ModuleNotFoundError: No module named 'django'
+
+...
+
+Traceback (most recent call last):
+  File "./manage.py", line 17, in <module>
+    "Couldn't import Django. Are you sure it's installed and "
+ImportError: Couldn't import Django. Are you sure it's installed and available on your PYTHONPATH environment variable? Did you forget to activate a virtual environment?
+```
+
+You probably forgot to activate the Python virtual environment with `pipenv shell`.
+
+## The Hard Way
+
+You know what you are doing. Alternatively, you are willing to spend some extra time to learn what's going on.
+
+### Dependencies
+
+You will need the following system programs:
+
+- Python 3+
+- Sqlite3 (dev database)
+- MySQL / MariaDB (production database)
+- Optional: GnuPG (encrypted secrets access), only if you want to deploy
+
+In addition, you will need [pipenv][pipenv], which you can install through the Python pip package manager:
+```
+pip3 install pipenv
+```
+
+As for *how* you install these system programs, this is up to you, but here are a few common OSs.
+
+(NOTE: not guaranteed to work.)
+
+#### Windows
+
+Good luck. I'm serious, this is a pain, you're almost better off with the Vagrant (easy way). You'll need to install from the following websites:
+
+- Python 3: https://www.python.org/downloads/windows/
+- Sqlite: https://sqlite.org/download.html
+- MySQL: https://dev.mysql.com/downloads/mysql/ (also grab the mysql connector)
+- GnuPG: https://www.gpg4win.org/
+
+#### Mac
+
+I recommend [Homebrew][https://brew.sh/], a package manager for Mac OS. After installing it, run:
+
+```sh
+brew install python sqlite mariadb mariadb-connector-c gnupg pipenv
+```
+
+#### Linux
+
+You're on your own. You know what you're doing. I will make one exception for Ubuntu:
+
+```sh
+sudo apt install make python3 python3-dev python3-pip sqlite3 mariadb-server libmysqlclient-dev gnupg
+```
+
+### Instructions
+
+Developming hknweb requires pipenv, which will manage the Python virtualenv, selecting the correct Python version, and installing all dependencies.
+
+On systems with sudo (root) privileges, you can run
+
+$ pip install pipenv
+
+For systems without sudo privileges, the following will work:
+
+$ make setup
+
+which will also install the Python dev environment (Python dependencies, a virtualenv). Without sudo privileges, you will need to add the binary location to your PATH variable. On Linux, this is ~/.local/bin, and on Windows, this is AppData\Roaming\Python\bin.
+
+$ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
+
+### Database setup
+
+You will need to manually setup MySQL / MariaDB, by creating a user and database for development.
+
+Log into the SQL shell with:
+
+```sh
+mysql -u root -p
+```
+
+(My best guess? The root password is probably empty.)
+
+Create the user 'hkn', accessible only from 'localhost':
+
+```sql
+MariaDB [(none)]> CREATE DATABASE hkn;
+MariaDB [(none)]> GRANT ALL PRIVILEGES ON hkn.* TO 'hkn'@'localhost' IDENTIFIED BY 'hknweb-dev';
+```
+
+(Hackers, take note: the production credentials are encrypted.)
+
+Exit the shell with `exit`. (I can't remember.)
+
+### Python setup
+
+Enter your cloned repository from the terminal, and run:
+```sh
+pipenv --three
+```
+
+This will create a virtualenv, specifically with Python 3. If you want to see where it is located, run `pipenv venv`.
+
+Install the Python dependencies (from the Pipfile) with:
+```sh
+pipenv install
+```
+
+Then you can access the virtualenv with:
+```sh
+pipenv shell
+```
+
+[git]: https://git-scm.com/
+[github]: https://desktop.github.com/
+[vagrant]: https://www.vagrantup.com/
+[vbox]: https://www.virtualbox.org/wiki/Downloads
+[pipenv]: https://pipenv.readthedocs.io/en/latest/
