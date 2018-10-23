@@ -2,9 +2,9 @@
 
 Hello! If you have no idea what you're doing, this is the place for you.
 
-What is **hknweb**? It is a *web server* based on the [Django web framework][django].
+What is **hknweb**? It is a *web application* (or *web server*) based on the [Django web framework][django].
 
-What's a web server?
+What's a web application?
 
 ## Web 101
 
