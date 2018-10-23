@@ -1,5 +1,3 @@
-# Setup
-
 Web development is fiendishly complex. There is code, tools for managing code, and tools for managing tools.
 
 You have two options to setup your computer to develop on the website: the easy way, or the hard way.
