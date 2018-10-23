@@ -18,4 +18,6 @@ In addition, we will also be including legacy information on the Rails website:
 
 We have a redesign features list here: https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#
 
+Consider trying the Django tutorial, at https://www.djangoproject.com/start/, if you'd like more concrete experience working with Django before working on the web site.
+
 For more information, contact compserv@hkn.eecs.berkeley.edu.
