@@ -87,6 +87,24 @@ ImportError: Couldn't import Django. Are you sure it's installed and available o
 
 You probably forgot to activate the Python virtual environment with `pipenv shell`.
 
+### Development
+
+Once you've activated the Python environment, you can start working!
+
+Run the server in the Vagrant environment with
+```sh
+make dev-vagrant
+```
+
+which is effectively an alias for
+```sh
+HKNWEB_MODE=dev python ./manage.py runserver 0.0.0.0:3000
+```
+
+Then the server will make the web site available through your web browser at `localhost:3000`.
+
+Why `0.0.0.0`? If we make the server listen on `localhost:3000` for requests, it will only listen for connections from the virtual machine (itself, localhost), but your browser (Firefox, Chrome, Safari, IE heaven forbid) is not running in your virtual machine, so it will not be allowed to connect.
+
 ## The Hard Way
 
 You know what you are doing. Alternatively, you are willing to spend some extra time to learn what's going on.
@@ -197,6 +215,25 @@ Then you can access the virtualenv with:
 ```sh
 pipenv shell
 ```
+
+### Next steps
+
+You're done! If everything works, you should be able to run
+```sh
+make dev
+```
+
+or even
+```sh
+make
+```
+
+which is effectively an alias for
+```sh
+HKNWEB_MODE=dev python ./manage.py runserver localhost:3000
+```
+
+Then the server will make the web site available through your web browser at `localhost:3000`.
 
 [git]: https://git-scm.com/
 [github]: https://desktop.github.com/
