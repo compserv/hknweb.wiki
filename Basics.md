@@ -1,5 +1,3 @@
-# Basics
-
 Hello! If you have no idea what you're doing, this is the place for you.
 
 What is **hknweb**? It is a *web application* (or *web server*) based on the [Django web framework][django].
