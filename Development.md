@@ -25,12 +25,13 @@ mkdir hknevents
 cd hknevents
 pipenv --three
 pipenv install django
+pipenv shell
 ```
 
 With Django installed, we can now create the Django project:
 
 ```sh
-django-admin startproject hknevents
+django-admin startproject hknevents ./
 ```
 
 If this didn't work, see the [django-admin troubleshooting page][dj-troubleshoot] page.
