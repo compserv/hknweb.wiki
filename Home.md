@@ -5,7 +5,7 @@ This is a clearinghouse for information on the Django website, including:
 - [[Basics|basics]]
 - [[Setup|setup]]
 - [[Layout|layout]]
-- [[Development|dev]]
+- [[Development|development]]
 - [[Deployment|deploy]]
 - [[Design|design]]
 - [[Server Administration|admin]]
