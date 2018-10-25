@@ -194,7 +194,7 @@ make setup
 which will also install the Python dev environment (Python dependencies, a virtualenv). Without sudo privileges, you will need to add the binary location to your PATH variable. On Linux, this is ~/.local/bin, and on Windows, this is AppData\Roaming\Python\bin.
 
 ```sh
-echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
+echo 'export PATH="$PATH:$HOME/.local/bin"' >> .bashrc
 ```
 
 #### I don't trust you
