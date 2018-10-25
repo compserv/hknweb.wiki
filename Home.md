@@ -8,6 +8,7 @@ This is a clearinghouse for information on the Django website, including:
 - [[Development|dev]]
 - [[Deployment|deploy]]
 - [[Design|design]]
+- [[Server Administration|admin]]
 - [[Tricks|tricks]]
 
 In addition, we will also be including legacy information on the Rails website:
