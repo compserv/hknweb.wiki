@@ -41,4 +41,6 @@ Links are represented by the `CoursePrereq` model that contains:
  * `prereq_id` - course the arrow points from (actually i'm not sure if these are switched, you can just look up 61A in the database or whatever to find out)
  * `is_recommended` - whether or not this arrow should be solid or dashed (sometimes profs ask us to add a prereq as a recommendation)
 
-To remove a node or link, simply set show to false or delete the link from the database. To add a node or link, use the rails console to create a new CourseChart object and a CoursePrereq object, if needed. For more information, check /var/www/hkn-rails/coursechart_update.rb, which was the script I first used to propagate the new changes.
+To remove a node or link, set show to false or delete the link from the database. To add a node or link, use the rails console to create a new CourseChart object and a CoursePrereq object, if needed. 
+
+For more information, check `lib/tasks/coursechart_update.rake`.
