@@ -1,6 +1,6 @@
 ## How the course chart works
 
-The course chart uses mainly a [d3.js](https://d3js.org/) force chart, with many centers of gravity.
+The course chart uses the [d3.js](https://d3js.org/) library, specifically its [force chart](https://github.com/d3/d3-force), with many centers of gravity.
 The force chart is a physics simulation, with imaginary springs pulling connected nodes together and
 other springs spacing them apart until some steady-state equilibrium is found.
 
