@@ -1,6 +1,6 @@
 Welcome to the hknweb wiki!
 
-This is a clearinghouse for information on the Django website, including:
+This is a clearinghouse for information on the Django website:
 
 - [[Basics|basics]]
 - [[Setup|setup]]
@@ -11,6 +11,11 @@ This is a clearinghouse for information on the Django website, including:
 - [[Server Administration|admin]]
 - [[Tricks|tricks]]
 
+The design of the website can also be found here:
+
+- [Features list](https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#)
+- [[Course map design|course-map-design]]
+
 In addition, we will also be including legacy information on the Rails website:
 
 - [[Rails basics|rails-basics]]
@@ -18,8 +23,6 @@ In addition, we will also be including legacy information on the Rails website:
 - [[Rails layout|rails-layout]]
 - [[Rails deployment|rails-deploy]]
 - [[Course map|course-map]]
-
-We have a redesign features list here: https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#
 
 Consider trying the Django tutorial, at https://www.djangoproject.com/start/, if you'd like more concrete experience working with Django before working on the web site.
 
