@@ -1,6 +1,6 @@
 Welcome to the hknweb wiki!
 
-This is a clearinghouse for information on the Django website:
+This is a clearinghouse for information on the Django website, and technical information for compserv:
 
 - [[Basics|basics]]
 - [[Setup|setup]]
@@ -8,7 +8,7 @@ This is a clearinghouse for information on the Django website:
 - [[Development|development]]
 - [[Deployment|deploy]]
 - [[Design|design]]
-- [[Server Administration|admin]]
+- [[Server Administration|sysadmin]]
 - [[Tricks|tricks]]
 
 The design of the website can also be found here:
