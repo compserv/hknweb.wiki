@@ -20,7 +20,7 @@ In particular, we manage three websites:
 
 We also have control of two domains for testing:
 - https://hkn-eecs-berkeley-edu.dev-apphost.ocf.berkeley.edu (the Rails website)
-- https://dev-hkn-eecs-berkeley-edu.dev-apphost.ocf.berkeley.edu/events/ (the Django website)
+- https://dev-hkn-eecs-berkeley-edu.dev-apphost.ocf.berkeley.edu (the Django website)
 
 The OCF has excellent [staff documentation](https://www.ocf.berkeley.edu/docs/staff/) for their operations. Historically, some compserv officers have served as OCF staff, so we have close relations with the OCF.
 
