@@ -50,6 +50,26 @@ Case         | Fractal Design Meshify C
 
 ![debian logo](https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Debian-OpenLogo.svg/182px-Debian-OpenLogo.svg.png)
 
-The OCF runs on [Debian Linux](https://www.debian.org/doc/), a distribution of Linux focused on stability (never crashing). It is developed by over [a thousand people distributed across the world](https://www.debian.org/devel/people). Several other derivative distributions depend on its packages, notably [Ubuntu](https://www.ubuntu.com/) and [Kali Linux](https://www.kali.org/) (for security researchers).
+The OCF runs on [Debian Linux](https://www.debian.org/doc/), a *distribution* of Linux focused on stability (never crashing). It is developed by over [a thousand people distributed across the world](https://www.debian.org/devel/people). Several other derivative distributions depend on its packages, notably [Ubuntu](https://www.ubuntu.com/) and [Kali Linux](https://www.kali.org/) (for security researchers).
 
 For experience with Linux, I recommend installing [Debian](https://www.debian.org/releases/stable/installmanual), [Ubuntu](https://help.ubuntu.com/community/Installation), or [Arch Linux](https://wiki.archlinux.org/index.php/Installation_guide) on your computer and using it for CS work. If you are (wisely) afraid of messing up your system, install it in a virtual machine, using something like [Virtualbox](http://virtualbox.org/).
+
+### systemd
+
+`systemd`, short for 'system daemon', is the system and service manager on Debian. It is the first program loaded on startup, and it runs all other programs. Notably, it runs journald (logs), logind (login), networkd (networking), the shell (text-based, like bash, or graphical shells like GNOME / KDE / XFCE), and other background processes (services).
+
+Most `systemd` control happens through `systemctl`, most often enabling / disabling / starting / stopping services:
+
+```sh
+sudo systemctl enable mysqld
+```
+
+The logs (debugging output) can be accessed through `journalctl`:
+```sh
+journalctl -e
+```
+
+The website is run as a systemd service unit, so that it is started on startup and automatically rebooted on crashes.
+
+For more information, see the [Debian handbook on Unix services]
+(https://www.debian.org/doc/manuals/debian-handbook/unix-services.en.html#sect.systemd).
