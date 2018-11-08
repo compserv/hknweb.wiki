@@ -68,7 +68,20 @@ By default, this will rollback to the very last release. You may specify a speci
 $ bundle exec cap production deploy:rollback ROLLBACK_RELEASE=release
 ```
 
+Currently Capistrano is configured to store 5 past releases on the apphost server, removing them when there are too many.
+
+### Github rollback
+
+If you have no good deploys on the server, or if the rollback task fails, you may revert the commits on Github, and instead deploy a new release:
+
+```sh
+git revert <commit>...
+bundle exec cap production deploy
+```
+
 ## Troubleshooting
+
+TODO
 
 [bundle]: https://bundler.io/
 [bundle-exec]: https://bundler.io/v1.17/man/bundle-exec.1.html
