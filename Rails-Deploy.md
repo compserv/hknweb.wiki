@@ -79,6 +79,29 @@ git revert <commit>...
 bundle exec cap production deploy
 ```
 
+## Deploy layout
+
+Capistrano deploys releases in a very [structured layout][cap-layout] on the apphost server:
+
+```
+~/hkn-rails/
+    prod/
+        current@ -> (symlink to current release)
+        releases/
+            20181107221905/ (copy of repo)
+            ...
+        repo/
+        shared/
+            ... (assets)
+    migrate/
+        current@ ->
+        releases/
+        repo/
+        shared/
+```
+
+This is [configurable][cap-config] in `config/deploy.rb` or `config/deploy/*.rb`.
+
 ## Troubleshooting
 
 TODO
@@ -86,8 +109,10 @@ TODO
 [bundle]: https://bundler.io/
 [bundle-exec]: https://bundler.io/v1.17/man/bundle-exec.1.html
 [cap]: https://capistranorb.com/
+[cap-config]: https://capistranorb.com/documentation/getting-started/configuration/
 [cap-gh]: https://github.com/capistrano/capistrano
 [cap-flow]: https://capistranorb.com/documentation/getting-started/flow/
+[cap-layout]: https://capistranorb.com/documentation/getting-started/structure/
 [env]: https://github.com/jvperrin/hkn-rails/tree/master/config/environments
 [pipenv]: https://pipenv.readthedocs.io/en/latest/
 [rvm]: https://rvm.io/
