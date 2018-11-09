@@ -30,18 +30,6 @@ The OCF handles server upkeep for our website. They install security updates, up
 
 Currently (Fall 2018), we only administer one computer, code-named *bridge*, the Windows desktop machine in the Soda office. *bridge* was generously donated to us by [Aaron Wong](https://www.linkedin.com/in/aarondanielwong/), an alumni of HKN.
 
-Specs:
-
-Part         | Model
------------- | -----
-CPU          | AMD Ryzen 7 2700X
-Motherboard  | Asus RoG Crosshair VI Hero
-CPU Cooler   | Cooler Master Masterliquid ML240L RGB
-RAM          | 2x8GB Corsair Vengeance RGB DDR4-3466 CL16
-GPU          | MSI GeForce GTX 980Ti Gaming 6G
-Power Supply | Seasonic Focus Plus SSR-850PX (850W, 80+ Platinum)
-Case         | Fractal Design Meshify C
-
  For *bridge*, you need to keep Windows updated on security patches, and install any software requested by officers / members (bridge committee, in particular).
 
 ## Relevant documentation
