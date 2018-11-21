@@ -9,6 +9,14 @@ specifying deploy tasks, and allowing rollbacks.
 
 You will need [ssh access](https://askubuntu.com/questions/46424/how-do-i-add-ssh-keys-to-authorized-keys-file) to the OCF apphost server. Refer to internal documentation (prot) for getting access.
 
+You also need [SSH access to Github](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
+
+Finally, Capistrano depends on `ssh-agent` running on your computer, to forward your keys to the OCF apphost to fetch a copy of the Github. Assuming your key is at `~/.ssh/id_rsa`, run:
+```
+eval $(ssh-agent)
+ssh-add ~/.ssh/id_rsa
+```
+
 ### Github access
 
 The deploy will always download the latest commit on the `master` branch of the `compserv/hkn-rails` repo (since moved to `jvperrin/hkn-rails`. Ask another officer for push access.
