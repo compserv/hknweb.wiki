@@ -60,6 +60,18 @@ cd /home/vagrant/hknweb
 
 This folder in the virtual machine is synced with the copy on your computer: edits in one will be instantly transferred to the other. This means you can edit your computer's copy normally with Sublime Text (or some other editor / IDE), and run commands through your terminal's ssh.
 
+>#### Developing on Debian
+> Our current Vagrant boxes use Ubuntu (hkn-rails uses [`ubuntu/trusty64`][box-trusty64], hknweb uses [`ubuntu/xenial64`][box-xenial64]), but pending changes will switch them over to [`debian/jessie64`][box-jessie64], and later `debian/stretch64` when the OCF completes its Debian upgrade.
+>
+> Specifically, Ubuntu has Virtualbox Guest Additions pre-installed, which allows Virtualbox to sync changes.
+> Debian does not come with this installed, so it uses [rsync](https://linux.die.net/man/1/rsync) to do so, but by default it only does it once, on boot (`vagrant up`). To make it automatically do so upon file changes, run:
+>
+> ```sh
+> vagrant rsync-auto
+> ```
+>
+> Source: https://wiki.debian.org/Teams/Cloud/VagrantBaseBoxes#Shared_folders
+
 You will need to activate the Python environment, however:
 
 ```
@@ -93,12 +105,12 @@ Once you've activated the Python environment, you can start working!
 
 Run the server in the Vagrant environment with
 ```sh
-make dev-vagrant
+make dev
 ```
 
 which is effectively an alias for
 ```sh
-HKNWEB_MODE=dev python ./manage.py runserver 0.0.0.0:3000
+HKNWEB_MODE=dev pipenv run python ./manage.py runserver 0.0.0.0:3000
 ```
 
 Then the server will make the web site available through your web browser at `localhost:3000`.
@@ -149,7 +161,7 @@ brew install python sqlite mariadb mariadb-connector-c gnupg pipenv
 You're on your own. You know what you're doing. I will make one exception for Ubuntu:
 
 ```sh
-sudo apt install make python3 python3-dev python3-pip sqlite3 mariadb-server libmysqlclient-dev gnupg
+sudo apt install build-essential python3 python3-dev python3-pip sqlite3 mariadb-client mariadb-server libmysqlclient-dev gnupg
 ```
 
 ### Instructions
@@ -235,6 +247,9 @@ HKNWEB_MODE=dev python ./manage.py runserver localhost:3000
 
 Then the server will make the web site available through your web browser at `localhost:3000`.
 
+[box-xenial64]: https://app.vagrantup.com/ubuntu/boxes/xenial64
+[box-trusty64]: https://app.vagrantup.com/ubuntu/boxes/trusty64
+[box-jessie64]: https://app.vagrantup.com/debian/boxes/jessie64
 [git]: https://git-scm.com/
 [github]: https://desktop.github.com/
 [vagrant]: https://www.vagrantup.com/
