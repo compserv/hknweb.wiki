@@ -2,8 +2,7 @@ Deployment is a work-in-progress.
 
 ## Planned deployment
 
-Deployment will be run using Python [fabric][fabric], which is an SSH task runner, and
-[fake][fake], an SSH deploy tool which uses fabric.
+Deployment will be run using [fabric][fabric], a Python SSH task runner.
 
 Since the Django `runserver` builtin server isn't actually a very good web server (it's designed
 for one user, not hundreds), we use a different web server called [gunicorn][gunicorn] on the OCF.
