@@ -9,7 +9,7 @@ This is a clearinghouse for information on the Django website, and technical inf
 - [[Deployment|deploy]]
 - [[Design|design]]
 - [[Server Administration|sysadmin]]
-- [[Tricks|tricks]]
+- [[FAQ|faq]]
 
 The design of the website can also be found here:
 
