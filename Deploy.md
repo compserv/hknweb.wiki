@@ -1,6 +1,26 @@
-Deployment is a work-in-progress.
+## Quickstart
 
-## Planned deployment
+Deploy with the following command in your Python virtualenv:
+
+```sh
+fab deploy -H hkn@apphost.ocf.berkeley.edu
+```
+
+If your SSH key to the apphost requires a password to unlock, the `--prompt-for-passphrase` flag will allow you to input it:
+
+```sh
+fab deploy -H hkn@apphost.ocf.berkeley.edu --prompt-for-passphrase
+```
+
+Pending fixes (01/23/2019), the `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
+
+This means that your commits **must be pushed to the compserv repo** before deploying. It does not copy the code from your computer.
+
+> Of note, this does not require SSH access to the Github repo, only SSH access to the apphost.
+
+It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+
+## Details
 
 Deployment will be run using [fabric][fabric], a Python SSH task runner.
 
@@ -14,18 +34,13 @@ Our public-facing domains are:
 - Production: https://hkn.eecs.berkeley.edu
 - Test: https://dev-hkn-eecs-berkeley-edu.dev-apphost.ocf.berkeley.edu/.
 
-By using Python instead of a Bash shell script, hopefully we will be able to:
-- Allow deployment from any machine, including Windows / Mac / Linux
-- Use the power of Python, including complex environment settings that Bash would struggle with
-- Allow anyone with Python experience (CS 61A+) to work on deployment
-
 ### Dependencies
 Nothing! You should have already installed everything in [[setup|Setup]].
 
 ### Instructions
 From the pipenv virtual environment, run the command:
 ```sh
-fab -R <environment> deploy
+fab -R <environment> -H hkn@apphost.ocf.berkeley.edu deploy
 ```
 
 We will have two environments:
@@ -39,7 +54,7 @@ So what do we need to get deployment working?
 
 #### Downloading
 
-We will download a *copy* of the code, from the Github master branch. This will allow us to control
+We download a *copy* of the code, from the Github master branch. This will allow us to control
 which version of code to deploy, and restrict push access to core developers.
 
 We should download a *copy*, and not simply `git pull`. This is because we want to allow rollbacks, and we don't
@@ -85,7 +100,7 @@ This depends on two files, a `run` script in our repo and a systemd unit script 
 - `hknweb.service` describes how to run and restart our server
 - `run` describes the actual `gunicorn` command to run an instance of our server
 
-## Details
+## Supervisor (Gunicorn)
 
 Gunicorn has a *green-thread worker* model. This means that it controls multiple *worker* processes to handle requests, from a single *master* process which distributes requests.
 
