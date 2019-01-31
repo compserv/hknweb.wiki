@@ -1,0 +1,20 @@
+**Guide**
+- [[Basics|basics]]
+- [[Setup|setup]]
+- [[Development|development]]
+- [[Layout|layout]]
+- [[Deployment|deploy]]
+- [[Server Administration|sysadmin]]
+- [[FAQ|faq]]
+
+**Design**
+- [[Design|design]]
+- [[Course map design|course-map-design]]
+- [Features list](https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#)
+
+**Rails**
+- [[Rails basics|rails-basics]]
+- [[Rails setup|rails-setup]]
+- [[Rails layout|rails-layout]]
+- [[Rails deployment|rails-deploy]]
+- [[Course map|course-map]]
