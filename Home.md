@@ -1,29 +1,15 @@
 Welcome to the hknweb wiki!
 
-This is a clearinghouse for information on the Django website, and technical information for compserv:
+This is a clearinghouse for information on the Django website, and technical information for compserv.
 
-- [[Basics|basics]]
-- [[Setup|setup]]
-- [[Layout|layout]]
-- [[Development|development]]
-- [[Deployment|deploy]]
-- [[Design|design]]
-- [[Server Administration|sysadmin]]
-- [[FAQ|faq]]
-
-The design of the website can also be found here:
-
-- [Features list](https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#)
-- [[Course map design|course-map-design]]
-
-In addition, we will also be including legacy information on the Rails website:
-
-- [[Rails basics|rails-basics]]
-- [[Rails setup|rails-setup]]
-- [[Rails layout|rails-layout]]
-- [[Rails deployment|rails-deploy]]
-- [[Course map|course-map]]
-
-Consider trying the Django tutorial, at https://www.djangoproject.com/start/, if you'd like more concrete experience working with Django before working on the web site.
+If you're:
+- **New to web dev**: start the guide with [[Basics|basics]].
+- **Setting up your dev environment**: instructions are in [[Setup|setup]].
+- **Learning Django**: try the Django tutorial at [djangoproject.com/start][django].
+- **Building something new**: read the [features list gdoc][features], or the **Design** sidebar section.
+- **Looking for legacy Rails info**: read the **Rails** sidebar section.
 
 For more information, contact compserv@hkn.eecs.berkeley.edu.
+
+[django]: https://djangoproject.com/start
+[features]: https://docs.google.com/document/d/12T8J810aOakQxeXlM3mCeHgf7Yvhz0ypjk3hDPenQo8/edit#
