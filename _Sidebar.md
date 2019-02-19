@@ -5,6 +5,7 @@
 - [[Layout|layout]]
 - [[Deployment|deploy]]
 - [[Server Administration|sysadmin]]
+- [[Style|style]]
 - [[FAQ|faq]]
 
 **Design**
