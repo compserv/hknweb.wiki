@@ -15,7 +15,8 @@ Python 3 is nearly [universal][readiness].
 
 Python 2 will reach end-of-life in 2020: no new features,
 no bugfixes, and no security fixes. Python 2 code should be migrated, using tools
-such as [six][six] or [python-future][future].
+such as [six][six] or [python-future][future]. Porting guides can be found
+[here][porting-python3] or on the official [Python documentation][porting-official].
 
 ### Basics
 - Use four spaces for indentation. No tabs.
@@ -67,3 +68,5 @@ allow you to commit.
 [pre-commit-config]: https://github.com/compserv/hknweb/blob/master/.pre-commit-config.yaml
 [readiness]: http://py3readiness.org/
 [six]: https://pythonhosted.org/six/
+[porting-python3]: http://python3porting.com/
+[porting-official]: https://docs.python.org/3/howto/pyporting.html
