@@ -15,7 +15,7 @@ Python 3 is nearly [universal][readiness].
 
 Python 2 will reach end-of-life in 2020: no new features,
 no bugfixes, and no security fixes. Python 2 code should be migrated, using tools
-such as [six][six] or [python-future][future]. Porting guides can be found
+such as [2to3][2to3], [six][six] or [python-future][future]. Porting guides can be found
 [here][porting-python3] or on the official [Python documentation][porting-official].
 
 ### Basics
@@ -55,6 +55,7 @@ allow you to commit.
 
 ## Template design
 
+[2to3]: https://docs.python.org/2/library/2to3.html
 [autopep8]: https://github.com/hhatto/autopep8
 [bandit]: https://github.com/PyCQA/bandit
 [pycodestyle]: https://github.com/PyCQA/pycodestyle
