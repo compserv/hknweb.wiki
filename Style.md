@@ -17,6 +17,12 @@ There are many Python style checkers you can use while coding (aka passive-aggre
 Some of these will auto-format your code (aka aggressive):
 - [autopep8][autopep8]: automatically reformats to pycodestyle (pep8) styles
 
+If you would like to enforce code style on every commit (recommended), there is
+a [pre-commit][pre-commit] config ([.pre-commit-config.yaml][pre-commit-config])
+setup in the repo. If you install pre-commit in your git repo, this will
+run a series of style checkers and force you to fix your style before it will
+allow you to commit.
+
 ## Separate app or add into hknweb?
 
 ## Model design
@@ -33,5 +39,7 @@ Some of these will auto-format your code (aka aggressive):
 [pydocstyle]: http://www.pydocstyle.org/en/stable/
 [pylint]: https://www.pylint.org/
 [flake8]: https://github.com/PyCQA/flake8
+[pre-commit]: https://pre-commit.com
 [pep8]: https://pep8.org/
 [pep257]: https://www.python.org/dev/peps/pep-0257/
+[pre-commit-config]: https://github.com/compserv/hknweb/blob/master/.pre-commit-config.yaml
