@@ -7,6 +7,27 @@ code more readable, by way of consistency. This also includes development
 best practices and high-level design that you will encounter repeatedly.
 
 ## Python style
+### Python 3
+We use Python 3, exclusively.
+
+No new projects should be started in Python 2. Major library support for
+Python 3 is nearly [universal][readiness].
+
+Python 2 will reach end-of-life in 2020: no new features,
+no bugfixes, and no security fixes. Python 2 code should be migrated, using tools
+such as [six][six] or [python-future][future].
+
+### Basics
+- Use four spaces for indentation. No tabs.
+- Use `snake_case` for variable (value-level) names, `CamelCase` for class
+  (type-level) names, and `SCREAMING_SNAKE_CASE` for constants.
+  Avoid `_leading_underscore` names.
+- Limit lines to 80 characters (preferably), or 100 characters (almost always).
+  Exceptions are allowed.
+- Make public names descriptive of the use, not the implementation.
+- Files should be in UTF-8 text encoding.
+
+### Style checkers
 There are many Python style checkers you can use while coding (aka passive-aggressive):
 - [pycodestyle][pycodestyle] (formerly pep8): checks against standard Python style [PEP8][pep8].
 - [pydocstyle][pydocstyle]: checks doc comments against standard Python style [PEP257][pep257].
@@ -39,7 +60,10 @@ allow you to commit.
 [pydocstyle]: http://www.pydocstyle.org/en/stable/
 [pylint]: https://www.pylint.org/
 [flake8]: https://github.com/PyCQA/flake8
+[future]: https://python-future.org/
 [pre-commit]: https://pre-commit.com
 [pep8]: https://pep8.org/
 [pep257]: https://www.python.org/dev/peps/pep-0257/
 [pre-commit-config]: https://github.com/compserv/hknweb/blob/master/.pre-commit-config.yaml
+[readiness]: http://py3readiness.org/
+[six]: https://pythonhosted.org/six/
