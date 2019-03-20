@@ -1,6 +1,12 @@
 ## Quickstart
 
-Deploy with the following command in your Python virtualenv:
+This requires **fabric**, a Python SSH task runner, to be installed and accessible.
+As it is listed as a dev-dependency in the Pipfile, this can be installed with:
+```sh
+pipenv install --dev
+```
+
+Then, deploy a release with the following command in your Python virtualenv (i.e. after `pipenv shell`):
 
 ```sh
 fab deploy
