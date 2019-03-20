@@ -30,6 +30,8 @@ This means that, by default your commits **must be pushed to the compserv repo**
 
 > Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
 
+It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+
 ## Custom deploys
 
 If you are, for some reason, deploying from a different branch, then you should edit the `fabfile.py` `targets` dict to specify a new deploy target, by overriding the defaults just above it:
@@ -52,7 +54,12 @@ targets = {
  }
 ```
 
-It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+Then modify the namespace configuration at the bottom to use your new target:
+```py
+ns.configure(configs['custom-target'])
+```
+
+TODO: make this a command-line selectable target.
 
 ## Details
 
