@@ -3,13 +3,13 @@
 Deploy with the following command in your Python virtualenv:
 
 ```sh
-fab -H hkn@apphost.ocf.berkeley.edu deploy
+fab deploy
 ```
 
 If your SSH key to the apphost requires a password to unlock, the `--prompt-for-passphrase` flag will allow you to input it:
 
 ```sh
-fab -H hkn@apphost.ocf.berkeley.edu deploy --prompt-for-passphrase
+fab deploy --prompt-for-passphrase
 ```
 
 Pending fixes (01/23/2019), the `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
