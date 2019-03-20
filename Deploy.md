@@ -18,6 +18,12 @@ If your SSH key to the apphost requires a password to unlock, the `--prompt-for-
 fab deploy --prompt-for-passphrase
 ```
 
+If you have no SSH key to the apphost (shame on you), and require password authentication, the `--prompt-for-login-password` will allow you input it:
+
+```sh
+fab deploy --prompt-for-login-password
+```
+
 Pending fixes (01/23/2019), the `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
 
 This means that your commits **must be pushed to the compserv repo** before deploying. It does not copy the code from your computer.
