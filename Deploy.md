@@ -30,6 +30,8 @@ This means that, by default your commits **must be pushed to the compserv repo**
 
 > Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
 
+## Custom deploys
+
 If you are, for some reason, deploying from a different branch, then you should edit the `fabfile.py` `targets` dict to specify a new deploy target, by overriding the defaults just above it:
 
 ```py
