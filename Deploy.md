@@ -24,11 +24,31 @@ If you have no SSH key to the apphost (shame on you), and require password authe
 fab deploy --prompt-for-login-password
 ```
 
-Pending fixes (01/23/2019), the `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
+The `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
 
-This means that your commits **must be pushed to the compserv repo** before deploying. It does not copy the code from your computer.
+This means that, by default your commits **must be pushed to the compserv repo** before deploying. It does not copy the code from your computer.
 
-> Of note, this does not require SSH access to the Github repo, only SSH access to the apphost.
+> Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
+
+If you are, for some reason, deploying from a different branch, then you should edit the `fabfile.py` `targets` dict to specify a new deploy target, by overriding the defaults just above it:
+
+```py
+targets = {
+    'prod': {
+        'deploy': {
+            'name': 'prod',
+            'branch': 'master',
+        },
+    },
+    'custom-target': {
+        'deploy': {
+            'name': 'custom',
+            'branch': 'my-branch',
+            'repo_url': 'my-fork-url',
+        },
+    },
+ }
+```
 
 It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
 
