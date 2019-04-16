@@ -27,3 +27,6 @@
   - 180 (+ 126 / 127)
   - 194-x (commonly-taught ones, like 194-26)
 - Plans for specific fields
+
+## Minutes: tutoring meeting (2018-10-26)
+WIP
