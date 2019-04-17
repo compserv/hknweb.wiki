@@ -28,7 +28,7 @@
   - 194-x (commonly-taught ones, like 194-26)
 - Plans for specific fields
 
-## Minutes: tutoring meeting (2018-10-26)
+## Minutes: tutoring meeting (2019-04-16)
 See: course map wip in slack
 
 Design: tiered structure for courses
