@@ -6,7 +6,7 @@ When the OCF upgraded its machines from Debian 8 (jessie) to 9 (stretch), it had
 
 The idea was that we would get hkn-rails running simultaneously on both `werewolves` (jessie) and `vampires` (stretch), so when the OCF re-routed web traffic from `werewolves` to `vampires`, there would be no downtime.
 
-When @jvperrin and I migrated hkn-rails, we created a separate [capistrano](https://capistranorb.com) target `migrate`, which would target the new apphost `vampires` in a separate deploy folder `~/hkn-rails/migrate/`. (The previous deploy folder was `~/hkn-rails/prod`.)
+When @jvperrin and I (@jameslzhu) migrated hkn-rails, we created a separate [capistrano](https://capistranorb.com) target `migrate`, which would target the new apphost `vampires` in a separate deploy folder `~/hkn-rails/migrate/`. (The previous deploy folder was `~/hkn-rails/prod`.)
 
 ## OCF setup
 
