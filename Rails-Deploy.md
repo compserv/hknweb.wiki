@@ -11,15 +11,9 @@ You will need [ssh access](https://askubuntu.com/questions/46424/how-do-i-add-ss
 
 You also need [SSH access to Github](https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/).
 
-Finally, Capistrano depends on `ssh-agent` running on your computer, to forward your keys to the OCF apphost to fetch a copy of the Github. Assuming your key is at `~/.ssh/id_rsa`, run:
-```
-eval $(ssh-agent)
-ssh-add ~/.ssh/id_rsa
-```
-
 ### Github access
 
-The deploy will always download the latest commit on the `master` branch of the `compserv/hkn-rails` repo (since moved to `jvperrin/hkn-rails`. Ask another officer for push access.
+The deploy will always download the latest commit on the `master` branch of the `compserv/hkn-rails` repo. Ask another officer for push access.
 
 ### Ruby
 
@@ -37,9 +31,9 @@ bundle install
 
 To deploy, open a shell in your local copy of the hkn-rails repo.
 
-First push your changes to the main repository (here, named `jvperrin`):
+First push your changes to the main repository (here, named `compserv`, this may differ from your fork on 'origin')
 ```sh
-$ git push jvperrin master
+$ git push compserv master
 ```
 
 Then (assuming your dependencies have been installed with run Capistrano:
@@ -58,7 +52,7 @@ The five parts of this command are:
 
 This command will roughly execute the following:
 1. *Create a release folder* for this deploy, named by timestamp (`YYYYMMDDHHMMSS`)
-2. *Download* the master branch of `compserv/hkn-rails` (renamed to `jvperrin/hkn-rails`)
+2. *Download* the master branch of `compserv/hkn-rails`
 3. *Install* fresh dependencies
 4. *Restart* the web server (with systemd)
 5. *Restart* solr, a search indexing program
@@ -121,6 +115,6 @@ TODO
 [cap-gh]: https://github.com/capistrano/capistrano
 [cap-flow]: https://capistranorb.com/documentation/getting-started/flow/
 [cap-layout]: https://capistranorb.com/documentation/getting-started/structure/
-[env]: https://github.com/jvperrin/hkn-rails/tree/master/config/environments
+[env]: https://github.com/compserv/hkn-rails/tree/master/config/environments
 [pipenv]: https://pipenv.readthedocs.io/en/latest/
 [rvm]: https://rvm.io/
