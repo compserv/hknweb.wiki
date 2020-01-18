@@ -100,7 +100,7 @@ ImportError: Couldn't import Django. Are you sure it's installed and available o
 ```
 
 You probably forgot to activate the Python virtual environment with `pipenv shell`.
-Otherwise, try `make update`, `make makemigrations`, and `make migrate`.
+Otherwise, try `make update` -> `make makemigrations` -> `make migrate`.
 
 ### Development
 
