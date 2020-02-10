@@ -78,6 +78,16 @@ This is the Django development server, a lightweight Web server written purely i
 
 Now that the server’s running, visit http://127.0.0.1:8000/ with your Web browser. You’ll see a “Congratulations!” page, with a rocket taking off. It worked!
 
+If you would like to make an admin account locally, simply run
+```sh
+make createsuperuser
+```
+which is short for
+```sh
+python manage.py createsuperuser
+```
+You will be prompted to enter some login info, and then you can access the admin interface at localhost:[port]/admin.
+
 > Note: the default *port* is 8000. Applications that must share network access on a single computer use different *ports*, like apartment numbers at a single address, so network traffic can be addressed to ports.
 >
 > If you want to change the server's port, pass it as a command-line argument:
