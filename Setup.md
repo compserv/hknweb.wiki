@@ -17,7 +17,7 @@ environment.
 Vagrant does this installation: creating a (small) virtual machine with the right version of Linux,
 installing the right Python tools, setting up the database, and installing the project libraries.
 
-The current version of this repo uses Vagrant verion 2.2.6 which requires [VirtualBox version 6.0](https://www.virtualbox.org/wiki/Download_Old_Builds_6_0).
+The current version of this repo uses [Vagrant version 2.2.6](https://releases.hashicorp.com/vagrant/2.2.6/) which requires [VirtualBox version 6.0](https://www.virtualbox.org/wiki/Download_Old_Builds_6_0).
 
 ### Instructions
 
