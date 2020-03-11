@@ -14,3 +14,9 @@ class Story(models.Model):
 ```
 
 [django-plural]: https://docs.djangoproject.com/en/2.2/ref/models/options/#verbose-name-plural
+
+## Common bugs in setup
+
+**Everything inside my Vagrant cannot use the internet.**
+
+This post helped me: https://serverfault.com/questions/453185/vagrant-virtualbox-dns-10-0-2-3-not-working
