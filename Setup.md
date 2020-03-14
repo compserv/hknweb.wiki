@@ -120,7 +120,7 @@ Then the server will make the web site available through your web browser at `lo
 
 Why `0.0.0.0`? If we make the server listen on `localhost:3000` for requests, it will only listen for connections from the virtual machine (itself, localhost), but your browser (Firefox, Chrome, Safari, IE heaven forbid) is not running in your virtual machine, so it will not be allowed to connect.
 
-If an database-error issue pops up, it is likely you will need to run the following command.
+If a database error pops up, it is likely you will need to run the following command before trying again:
 ```sh
 make migrate
 ```
