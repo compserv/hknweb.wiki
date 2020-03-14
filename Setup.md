@@ -120,6 +120,19 @@ Then the server will make the web site available through your web browser at `lo
 
 Why `0.0.0.0`? If we make the server listen on `localhost:3000` for requests, it will only listen for connections from the virtual machine (itself, localhost), but your browser (Firefox, Chrome, Safari, IE heaven forbid) is not running in your virtual machine, so it will not be allowed to connect.
 
+If an database-error issue pops up, it is likely you will need to run the following command.
+```sh
+make migrate
+```
+
+In order to access the admin interface of your website, run the command 
+```sh
+make createsuperuser
+```
+
+Follow the instructions to make your superuser and then in your browser, enter `localhost:3000/admin`. Log in to the admin page with the user you just created. Next, in the admin page, under Authentication and Authorization/Groups, add 2 new groups called candidate and officer (name them exactly as they appear here). Next, go to Authentication and Authorization/Users, and add the superuser you just created to both of those groups. Now, if you run the site and log in as your superuser, you should have access to the candidate portal and officer portal pages on the website.
+
+
 ## The Hard Way
 
 You know what you are doing. Alternatively, you are willing to spend some extra time to learn what's going on.
