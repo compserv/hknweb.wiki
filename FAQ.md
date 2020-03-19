@@ -22,11 +22,3 @@ class Story(models.Model):
 To make sure this is the issue, try typing `ping google.com` in the Vagrant VM. 
 If that fails, check this post:
 https://serverfault.com/questions/453185/vagrant-virtualbox-dns-10-0-2-3-not-working
-
-**I need to use the settings in secrets.py**
-
-Get BlackBox set up with this link: https://github.com/StackExchange/blackbox#blackbox.
-You should run `blackbox_edit_start secrets.py.pgp` to decrypt it to secrets.py. Now your
-code can access the variables inside. If you edit this file, make sure to encrypt it again
-and push your changes as secrets.py.pgp. Note that this file is ignored by git,
-so you shouldn't be able push it in cleartext. Don't.
