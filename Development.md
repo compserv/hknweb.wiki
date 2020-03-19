@@ -109,17 +109,17 @@ you may have to restart the server manually (Ctrl-C to kill).
 
 TODO
 
-[tutorial]: https://docs.djangoproject.com/en/2.1/intro/tutorial01/
-[dj-troubleshoot]: https://docs.djangoproject.com/en/2.1/faq/troubleshooting/#troubleshooting-django-admin
-[manage]: https://docs.djangoproject.com/en/2.1/ref/django-admin/
-[settings]: https://docs.djangoproject.com/en/2.1/topics/settings/
-
 ## Advanced topics
 
-**I need to use the settings in secrets.py**
+**I need to use the settings in secrets.py.**
 
 Get BlackBox set up with this link: https://github.com/StackExchange/blackbox.
 You should run `blackbox_edit_start secrets.py.pgp` to decrypt it to secrets.py. Now your
 code can access the variables inside. If you edit this file, make sure to encrypt it again
 and push your changes as secrets.py.pgp. Note that this file is ignored by git,
 so you shouldn't be able push it in cleartext. Don't.
+
+[tutorial]: https://docs.djangoproject.com/en/2.1/intro/tutorial01/
+[dj-troubleshoot]: https://docs.djangoproject.com/en/2.1/faq/troubleshooting/#troubleshooting-django-admin
+[manage]: https://docs.djangoproject.com/en/2.1/ref/django-admin/
+[settings]: https://docs.djangoproject.com/en/2.1/topics/settings/
