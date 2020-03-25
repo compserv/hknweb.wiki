@@ -23,6 +23,40 @@ The JavaScript code has a few important details:
 - `pref`, in the types array, tries to cluster classes together (16x, 17x, 18x).
 - `bias`, in each class, fine-tunes classes, so 188 always appears above 189, and 170 appears above the other 17x.
 
+## /courseguides/chartinfo endpoint
+
+This endpoint is routed to [`CourseguideController::get_courses_json`](https://github.com/compserv/hkn-rails/blob/master/app/controllers/courseguide_controller.rb),
+which renders the course Hash from [CourseChartHelper::get_coursechart_json](https://github.com/compserv/hkn-rails/blob/master/app/helpers/course_chart_helper.rb) into a JSON string.
+
+The format is roughly:
+```js
+{
+  "types": [
+    { "id": 1, "chart_pref_x": 0.5, "chart_pref_y": 0, "color": "#ABCDEF", "name": "core" },
+    // ...
+  ],
+  "cs_courses": [
+    {
+      "id": 74,
+      "department_id":	2,
+      "name": "61A",
+      "link": "/coursesurveys/course/CS/61A",
+      "prereqs": [],
+      "type_id": 1,
+      "bias_x": 0,
+      "bias_y": 0,
+      "depth": 1,
+      "startX": 481,
+      "startY": 179,
+    }
+    //...
+  ],
+  "ee_courses": [
+    //...
+  ]
+}
+```
+
 ## Editing the course chart
 
 Courses are represented by a `CourseChart` object. As of Spring 2016, the fields are as follows:
