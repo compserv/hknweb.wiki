@@ -26,7 +26,7 @@ The JavaScript code has a few important details:
 ## /courseguides/chartinfo endpoint
 
 This endpoint is routed to [`CourseguideController::get_courses_json`](https://github.com/compserv/hkn-rails/blob/master/app/controllers/courseguide_controller.rb),
-which renders the course Hash from [CourseChartHelper::get_coursechart_json](https://github.com/compserv/hkn-rails/blob/master/app/helpers/course_chart_helper.rb) into a JSON string.
+which renders the course Hash from [`CourseChartHelper::get_coursechart_json`](https://github.com/compserv/hkn-rails/blob/master/app/helpers/course_chart_helper.rb) into a JSON string.
 
 The format is roughly:
 ```js
