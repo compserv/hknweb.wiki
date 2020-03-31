@@ -5,6 +5,7 @@
 - [[Layout|layout]]
 - [[Deployment|deploy]]
 - [[Server Administration|sysadmin]]
+- [[Git Guide|Git Guide]]
 - [[Style|style]]
 - [[FAQ|faq]]
 - [[For Maintainers|For Maintainers]]
