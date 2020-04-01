@@ -43,7 +43,7 @@ First you must understand how Git works. It doesn't just save your changes. It s
 
 First, let's say you're working on a game. Your commit history would look like this:
 
-\[Image coming soon\]
+![linear history](g)
 
 But then, Jack starts working with you. Jack is implementing a separate feature at the same time as you make new commits for your own project. Jack is on a separate branch. So the commit history diverges:
 
