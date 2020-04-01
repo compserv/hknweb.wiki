@@ -117,7 +117,7 @@ You might already know `git log`, which shows you your branch history. But did y
 
 ### rebase
 
-An alternative to `merge`. When you do `git pull origin master`, it's really doing `git fetch origin master; git merge origin/master`. `fetch` finds the `origin` information on the Internet and `merge` creates a new commit that reconciles you with whatever branch you're pulling from. This creates a branch in your history that is later merged. But sometimes you would prefer a linear history, to make it as if the remote stuff happened first, instead of concurrently with your changes. That's what rebase does. Go to [the visualization](https://git-school.github.io/visualizing-git/) now and try it out.
+An alternative to `merge`. When you do `git pull origin master`, it's really doing `git fetch origin master; git merge origin/master`. `fetch` finds the `origin` information on the Internet and `merge` creates a new commit that reconciles you with whatever branch you're pulling from. This creates a branch in your history that is later merged. But sometimes you would prefer a linear history, to make it as if the remote stuff happened first, instead of concurrently with your changes. That's what rebase does. Go to [the visualization](https://git-school.github.io/visualizing-git/) now and observe the difference between `merge` and `rebase`.
 
 ### commit --amend
 
