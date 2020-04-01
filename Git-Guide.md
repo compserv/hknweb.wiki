@@ -35,7 +35,7 @@ Commit messages should be descriptive but brief. If there is a lot going on, you
 
 I was going to call this section "Advanced Git Commands," but that just sounds daunting. But actually these "advanced commands" aren't difficult to use at all. Most people just don't bother to learn about them. Now, it is true that all those commands take a while to memorize, but it's totally worth it. Or you could just use Sourcetree.
 
-Now, I'm not gonna explain any of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
+Now, I'm not gonna explain all of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
 
 ### What is Git history?
 
