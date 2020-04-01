@@ -1,5 +1,3 @@
-# Git Guide
-
 ## Introduction
 
 If you're this far, you probably know Git. But, are you _good_ at it? Chances are, the answer is no.
