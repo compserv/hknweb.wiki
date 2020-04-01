@@ -43,19 +43,19 @@ First you must understand how Git works. It doesn't just save your changes. It s
 
 First, let's say you're working on a game. Your commit history would look like this:
 
-![linear history](g)
+![linear history](images/git1.jpg)
 
 But then, Jack starts working with you. Jack is implementing a separate feature at the same time as you make new commits for your own project. Jack is on a separate branch. So the commit history diverges:
 
-\[Image coming soon\]
+![branching history](images/git2.jpg)
 
 Eventually, you two must merge your branches. Then, you make even more changes:
 
-\[Image coming soon\]
+![merged history](images/git3.jpg)
 
 This is how git history works. Eventually history trees can get very complicated:
 
-\[Image coming soon\]
+![complicated history](images/git4.jpg)
 
 Okay, now that you have a good idea of how this works, we need to explain branches. Now this may come as a surprise, but _branches are not branches_. In Git, "branches" are pointers to a location in the Git history. So in the above diagram, `origin/master`, `origin/background`, `origin/sound-effects`, `jack/master`, and `jack/bonus-level` are all distinct branches.
 
