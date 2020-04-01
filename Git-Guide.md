@@ -18,7 +18,9 @@ As a foreword, these are just general guidelines. There will often be scenarios 
 
 **General procedure**
 
-Do not work directly on the main repo. Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `compserv/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask ``Why?'' I ask, ``Why not?'' It's not like good hygiene is a big hassle.
+Do not work directly on the main repo. Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `compserv/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask "Why?" I ask, "Why not?" It's not like good hygiene is a big hassle.
+
+Pull from `compserv/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging.
 
 **Committing**
 
@@ -30,6 +32,70 @@ Also, it is good to review your changes before committing, and test your code be
 
 Commit messages should be descriptive but brief. If there is a lot going on, you can have a title followed by a paragraph containing details, separated by a blank line. The message should be capitalized and begin with a present-tense verb, such as `"Fix bug in candidate that RSVPs can't be deleted"`. You might think these are arbitrary unnecessary rules. To which I again say, ``Why not?'' If there's no reason to not follow these rules, just do it. The commit history will look a lot cleaner.
 
-**General Git history**
+## Useful Git Commands
 
-Pull from `compserv/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging.
+I was going to call this section "Advanced Git Commands," but that just sounds daunting. But actually these "advanced commands" aren't difficult to use at all. Most people just don't bother to learn about them. Now, it is true that all those commands take a while to memorize, but it's totally worth it. Or you could just use Sourcetree.
+
+Now, I'm not gonna explain any of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
+
+**What is Git history?**
+
+First you must understand how Git works. It doesn't just save your changes. It saves the entire history tree. Technically it's a history directed acyclic graph. So how does it work?
+
+First, let's say you're working on a game. Your commit history would look like this:
+
+\[Image coming soon\]
+
+But then, Jack starts working with you. Jack is implementing a separate feature at the same time as you make new commits for your own project. Jack is on a separate branch. So the commit history diverges:
+
+\[Image coming soon\]
+
+Eventually, you two must merge your branches. Then, you make even more changes:
+
+\[Image coming soon\]
+
+This is how git history works. Eventually history trees can get very complicated:
+
+\[Image coming soon\]
+
+Okay, now that you have a good idea of how this works, we need to explain branches. Now this may come as a surprise, but _branches are not branches_. In Git, "branches" are pointers to a location in the Git history. So in the above diagram, `origin/master`, `origin/background`, `origin/sound-effects`, `jack/master`, and `jack/bonus-level` are all distinct branches.
+
+Now, what is `HEAD`? This is where you are right now. All the files you see in your repo, their state are the state of files in the commit that `HEAD` points to.
+
+This is all very abstract, so make sure to check out [this interactive visualization](https://git-school.github.io/visualizing-git/). When reading about the following commands, enter them into the visualization to see what happens.
+
+**reset**
+
+Now `git reset` is one of the more complicated commands, but it's so useful that I have to talk about it. There are two types of `reset`, and they are _completely_ different, which is why it's so confusing. _Commit-level_ `reset` moves your `HEAD` to another commit. If you are on a branch, it moves the branch to point to the new commit as well.
+
+How do you specify a commit? Well, all commits have IDs. You can discover the ID by using `git log`. You don't have to type the entire ID as it is super long; you can use any prefix of it as long as that prefix is unique. You can also use branch names or `HEAD` as the location you want to switch to, You can also use the special symbol `~`. For example:
+
+```
+git reset c3f # go to the commit that has ID beggining with c3f
+git reset compserv/master # go to the commit that the branch master on the compserv fork points to
+git reset HEAD~3 # go back three commits
+```
+
+Also, you generally want to use the `--hard` flag, otherwise your files will change to the commit you want to jump to, but your staging area still contains the old changes. That's commit-level `reset`.
+
+There's also file-level `reset`. If you put a file after `git reset`, or add a `--`, the `reset` becomes file-level. It changes what's in the staging area, so it should really be called `unstage`. You can still specify a commit; if you do so, it will change what's in the staging area to that commit, but only for the file you specify. Some examples:
+
+```
+git reset . # unstages everything in this directory
+git reset -- . # same as last one
+git reset HEAD~1 # sets staging area to what it looked like one commit ago
+git reset HEAD file.txt # unstages file.txt
+git reset master file.txt # changes the staging area's file.txt to look like what file.txt looks like on branch master
+```
+
+**checkout**
+
+`checkout` is `reset`'s twin. Commit-level `checkout` also moves you to another commit. The difference is that if you're on a branch, your `HEAD` moves, but your branch stays put. This is why you can use `checkout` to switch between branches without affecting those branches. If you switch to an arbitrary commit, you are now no longer on any branch. This is called a "detached HEAD."
+
+File-level `checkout` is again completely different from commit-level `checkout`.Instead of changing the staging area like file-level `reset`, it changes the files directly, but keeps them unstaged.
+
+```
+git checkout . # throw away all unstaged changes
+git checkout -- . # same as last one
+git checkout master file.txt # changes the contents of file.txt to what it looks like on branch master
+```
