@@ -153,3 +153,25 @@ These are some commands that you likely already know, but I'll list them here in
 - `branch`
 - `checkout -b`
 - Use of wildcards, such as `.`, `..`, `*`, `-A`
+
+## Working with Forks
+
+Credit to [Justin James](https://digitaldrummerj.me/git-syncing-fork-with-original-repo/)
+
+> Syncing your forked repository to the original repository is an important step before submitting any pull request to the original repository for the changes in your forked repository. Even if you are not going to submit a pull request to the original repository, there are times that you want the additional features and/or bug fixes that have been done since you forked the original repository.
+
+> You could do a pull request but this adds an additional commit into your forked repository instead of making your forked repository match the original repository. In order to sync the forked repository without adding any additional commits as part of the process you need to configure the original repository as an upstream remote, merge in the changes from the original repository and then push the merged version back to Github.
+
+### Viewing your currently configured remote repositories
+`git remote -v`
+
+### Adding a remote repository as an upstream repository
+`git remote add upstream https://github.com/[Original Owner Username]/[Original Repository].git`
+
+e.g. `git remote add upstream https://github.com/compserv/hknweb.git` to set Compserv HKNWeb as the upstream
+
+### Merging upstream repo into your fork
+1. `git fetch upstream`
+2. `git checkout master`
+3. `git merge upstream/master`
+4. `git push origin master`
