@@ -125,7 +125,33 @@ In order to access the admin interface of your website, run the command
 make createsuperuser
 ```
 
-Follow the instructions to make your superuser and then in your browser, enter `localhost:3000/admin`. Log in to the admin page with the user you just created. Next, in the admin page, under Authentication and Authorization/Groups, add 2 new groups called candidate and officer (name them exactly as they appear here). Next, go to Authentication and Authorization/Users, and add the superuser you just created to both of those groups. Now, if you run the site and log in as your superuser, you should have access to the candidate portal and officer portal pages on the website.
+Follow the instructions to make your superuser and then in your browser, enter `localhost:3000/admin`. Log in to the admin page with the superuser you just created. Next, in the admin page, under `Authentication and Authorization/Groups`, add 2 new groups called `candidate` and `officer` (name them exactly as they appear here). Next, go to `Authentication and Authorization/Users`, and add the superuser you just created to both of those groups. Now, if you run the site and log in as your superuser, you should have access to the candidate portal and officer portal pages on the website.
+
+In addition to creating the `candidate` and `officer` groups, they have to be assigned permissions too.
+
+Permissions that are needed for the `candidate` group:
+* candidate.view_announcement
+* candidate.add_offchallenge
+* candidate.view_offchallenge
+* candidate.change_offchallenge (optional)
+* candidate.add_bitbyteactivity
+* auth.view_user
+* events.view_event
+* events.add_rsvp
+* events.remove_rsvp
+
+Permissions needed for `officers` (and `members`) groups:
+* candidate.view_announcement
+* candidate.add_offchallenge
+* candidate.view_offchallenge
+* candidate.change_offchallenge
+* candidate.add_bitbyteactivity
+* auth.view_user
+* events.view_event
+* events.add_rsvp
+* events.remove_rsvp
+* events.add_event
+* events.change_event
 
 
 ## The Hard Way
