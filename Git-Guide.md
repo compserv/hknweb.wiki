@@ -89,7 +89,7 @@ git reset master file.txt # changes the staging area's file.txt to look like wha
 
 `checkout` is `reset`'s twin. Commit-level `checkout` also moves you to another commit. The difference is that if you're on a branch, your `HEAD` moves, but your branch stays put. This is why you can use `checkout` to switch between branches without affecting those branches. If you switch to an arbitrary commit, you are now no longer on any branch. This is called a "detached HEAD."
 
-File-level `checkout` is again completely different from commit-level `checkout`.Instead of changing the staging area like file-level `reset`, it changes the files directly, but keeps them unstaged.
+File-level `checkout` is again completely different from commit-level `checkout`. Instead of changing the staging area like file-level `reset`, it changes the files directly, but keeps them unstaged.
 
 ```
 git checkout . # throw away all unstaged changes
