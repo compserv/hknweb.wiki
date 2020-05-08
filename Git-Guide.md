@@ -57,13 +57,13 @@ This is how git history works. Eventually history trees can get very complicated
 
 Okay, now that you have a good idea of how this works, we need to explain branches. Now this may come as a surprise, but _branches are not branches_. In Git, "branches" are pointers to a location in the Git history. So in the above diagram, `origin/master`, `origin/background`, `origin/sound-effects`, `jack/master`, and `jack/bonus-level` are all distinct branches.
 
-Now, what is `HEAD`? This is where you are right now. All the files you see in your repo, their state are the state of files in the commit that `HEAD` points to.
+What is `HEAD`? This is where you are right now. All the files you see in your repo, their state are the state of files in the commit that `HEAD` points to.
 
 This is all very abstract, so make sure to check out [this interactive visualization](https://git-school.github.io/visualizing-git/). When reading about the following commands, enter them into the visualization to see what happens.
 
 ### reset
 
-Now `git reset` is one of the more complicated commands, but it's so useful that I have to talk about it. There are two types of `reset`, and they are _completely_ different, which is why it's so confusing. _Commit-level_ `reset` moves your `HEAD` to another commit. If you are on a branch, it moves the branch to point to the new commit as well.
+`git reset` is one of the more complicated commands, but it's so useful that I have to talk about it. There are two types of `reset`, and they are _completely_ different, which is why it's so confusing. _Commit-level_ `reset` moves your `HEAD` to another commit. If you are on a branch, it moves the branch to point to the new commit as well.
 
 How do you specify a commit? Well, all commits have IDs. You can discover the ID by using `git log`. You don't have to type the entire ID as it is super long; you can use any prefix of it as long as that prefix is unique. You can also use branch names or `HEAD` as the location you want to switch to, You can also use the special symbol `~`. For example:
 
@@ -80,7 +80,7 @@ There's also file-level `reset`. If you put a file after `git reset`, or add a `
 ```
 git reset . # unstages everything in this directory
 git reset -- . # same as last one
-git reset HEAD~1 # sets staging area to what it looked like one commit ago
+git reset HEAD~1 -- . # sets staging area to what it looked like one commit ago
 git reset HEAD file.txt # unstages file.txt
 git reset master file.txt # changes the staging area's file.txt to look like what file.txt looks like on branch master
 ```
