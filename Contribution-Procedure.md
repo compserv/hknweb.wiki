@@ -33,3 +33,13 @@ When you add code to the website (or any similar compserv repo), you should foll
 3. Update the spreadsheet (see above).
 
 4. When the contributor makes comments or changes, look over the changes. Make sure all of your points were satisfactorily addressed. Provide further comments or approve the PR.
+
+## How to Review a Pull Request
+
+(content from https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/checking-out-pull-requests-locally)
+
+1. To test the functionality of the pull request, it is best to run the requester's code onto your computer. To do this, navigate to the pull request, scroll down to the big button that says `Merge Pull Request`, and click `command line instructions` to the right of it. Follow these instructions to make a copy of the PR onto your computer. 
+
+2. Although you have the option to make edits and merge your changes, we typically do not do this. Instead, view `Files Changed`, where you can see the changes in the code itself and add your review directly referencing a piece of the code itself. Doing this greatly helps the requester understand exactly what in their code needs to be changed. 
+
+3. Additionally, for more general comments about the functionality of the code, you can go back to the `Conversations` tab and scroll all the way to the bottom of the page to leave a comment. These kinds of comments are warranted if something isn't working when you run the code, you have a general suggestion to make the PR better, you notice a frontend discrepancy with the rest of the website, etc.
