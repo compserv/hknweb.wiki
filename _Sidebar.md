@@ -2,7 +2,7 @@
 - [[Basics|basics]]
 - [[Setup|setup]]
 - [[Development|development]]
-- [[Contributing to the codebase|Contributing to the codebase]]
+- [[Contribution Procedure|Contribution Procedure]]
 - [[Layout|layout]]
 - [[Deployment|deploy]]
 - [[Server Administration|sysadmin]]
