@@ -34,7 +34,7 @@ When you add code to the website (or any similar compserv repo), you should foll
 
 4. When the contributor makes comments or changes, look over the changes. Make sure all of your points were satisfactorily addressed. Provide further comments or approve the PR.
 
-## How to Review a Pull Request
+## Details Regarding Reviewing a Pull Request
 
 (content from https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/checking-out-pull-requests-locally)
 
