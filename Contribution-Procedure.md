@@ -26,7 +26,7 @@ When you add code to the website (or any similar compserv repo), you should foll
 
 ## Reviewing a Pull Request
 
-1. You will receive an email notifying you that you are assigned as a reviewer, and possibly a message from the requester. If you cannot review this pull request within a week (or some other duration depending on the urgency), let the requester know via Facebook or Slack within three days.
+1. Every week, 1-3 people will be assigned to review pull requests for that week. Please let an officer know through Slack if you cannot review it within the week and we will assign someone else to do it in your place.
 
 2. If the PR is urgent, review as soon as possible (use your judgement). Otherwise, review it within a week. A good time to go over PR reviews is after the weekly Compserv meetings. Look over the commits and files changed, and pull from the contributor's branch to test the code locally. Make comments asking for clarifications or justifications, and if warranted, request changes to be made or approve the pull request. Remember to publish your review.
 
