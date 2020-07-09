@@ -113,6 +113,10 @@ This is a really nice command. You can create aliases for commands you use often
 
 You might already know `git log`, which shows you your branch history. But did you know it can take in two flags, `--graph` and `--oneline`? I like these flags so much I've created an alias for them, so that `lg` expands to `log --graph --oneline`.
 
+### stash
+
+`git stash` puts your changes away in a secure place so you can get them back later with `git stash pop` (run `git stash -h` to see all the commands). It's useful if you have unsaved changes that you don't want to commit right now, but an operation requires you to remove all unsaved changes (e.g. `checkout` or `rebase -i`).
+
 ### rebase
 
 An alternative to `merge`. When you do `git pull origin master`, it's really doing `git fetch origin master; git merge origin/master`. `fetch` finds the `origin` information on the Internet and `merge` creates a new commit that reconciles you with whatever branch you're pulling from. This creates a branch in your history that is later merged. But sometimes you would prefer a linear history, to make it as if the remote stuff happened first, instead of concurrently with your changes. That's what rebase does. Go to [the visualization](https://git-school.github.io/visualizing-git/) now and observe the difference between `merge` and `rebase`.
