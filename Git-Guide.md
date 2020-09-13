@@ -97,6 +97,10 @@ git checkout -- . # same as last one
 git checkout master file.txt # changes the contents of file.txt to what it looks like on branch master
 ```
 
+### show
+
+`git show` displays information about a certain commit, including its commit message, author, time, and line changes (e.g. `git show c3f`, `git show HEAD~1`, `git show compserv/master`).
+
 ### diff
 
 `git diff` displays what changes you've made but not staged yet. `git diff HEAD` shows what changes you've staged. `git diff a b` shows the difference between `a` and `b` where `a` and `b` are commits (e.g. `c3f`, `HEAD~1`, `compserv/master`).
@@ -127,7 +131,7 @@ This allows you to modify the last commit. You can change the commit message, or
 
 ### rebase -i
 
-Interactive `rebase` is quite different from rebase. It allows you to amend commits that are not the last commit. You can change any commit messages, the commit contents, or the order of the commits. You can delete, merge, or separate commits. It's quite powerful. Google for details.
+Interactive `rebase` is quite different from normal `rebase`. It allows you to amend commits that are not the last commit. You can change any commit messages, the commit contents, or the order of the commits. You can delete, merge, or separate commits. It's quite powerful. Google for details.
 
 ### add -i
 
@@ -147,7 +151,7 @@ This command can select any arbitrary commit add shove it into your own branch.
 
 ### Other stuff
 
-These are some commands that you likely already know, but I'll list them here in case you haven't heard of some of them.
+These are some commands that you likely already know, but I'll list them here in case you haven't heard of some of them. Of course, there are still tons of other git commands not listed in this document, but hopefully this is enough for you to go off of now.
 
 - `add`
 - `rm [-r]`
