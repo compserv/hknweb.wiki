@@ -1,12 +1,13 @@
 ## Quickstart
 
-All of the following commands should be done in the shell (after `pipenv shell`).
+All of the following commands should be done in the Virtual Environment inside Vagrant (after `source .venv/bin/activate`).
 
 This requires **fabric**, a Python SSH task runner, to be installed and accessible.
-As it is listed as a dev-dependency in the Pipfile, this can be installed with:
+As it is listed as a dependency in the requirements.txt, this can be installed with:
 ```sh
-pipenv install --dev
+make install
 ```
+If you already followed the instructions to set up Vagrant and dependencies inside [[Setup|Setup]], then you don't need to redo this step
 
 Then, deploy a release with the following command in your Python virtualenv:
 
@@ -28,11 +29,15 @@ fab --prompt-for-login-password deploy
 
 The `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo's `master` branch over HTTPS, then extract it to a timestamped release folder under `~/hknweb/prod/releases`.
 
-This means that, by default your commits **must be pushed to the compserv repo** before deploying. It does not copy the code from your computer.
+Then the timestamped folder will be linked to `~/hknweb/prod/current` and then restart the server (via `systemctl` [(see "Reloading")](#reloading))
+
+This means that, by default your commits **must be pushed to the "compserv" repo under the "master" branch** before deploying. It does not copy the code from your computer.
 
 > Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
 
 It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
+
+As of January 3, 2021, the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ## Custom deploys
 
@@ -63,6 +68,27 @@ ns.configure(configs['custom-target'])
 
 TODO: make this a command-line selectable target.
 
+## Rollback to Past Version
+
+Use:
+
+```sh
+fab rollback --release <Timestamp of Folder>`
+```
+
+replacing the `<Timestamp of Folder>` with only the Folder Name you want to rollback to in `~/hknweb/prod/releases/` (you don't need the full path, just the name of the specific folder inside the "releases" folder)
+
+### Manual Instructions
+1. SSH into the OCF Server at hkn@apphost.ocf.berkeley.edu
+
+2. Get the full path of the folder that you want to link (currently, all past versions of the website is located inside `~/hknweb/prod/releases/`). You may use `realpath <file or folder name>` to get the full path, where `<file or folder name>` is the name of the file starting from the current directory you are at on your terminal (replacing between and including the "<" and ">").
+
+3. Get the path of the "current" folder (currently, all past versions of the website is located inside `~/hknweb/prod/current/`). You may also use `realpath <file or folder name>` to get the full path, where `<file or folder name>` is the name of the file starting from the current directory you are at on your terminal (replacing between and including the "<" and ">").
+
+4. Run this command: `ln -sfn <Full Path of Release Timestamp Folder> <Full Path of the Current Symlink>`, replacing `<Full Path of Release Timestamp Folder>` with the path you got in Step 1 and `<Full Path of the Current Symlink>` with the path you got in Step 2 (with both replacing between and including the "<" and ">"). For example, `ln -sfn /home/h/hk/hkn/hknweb/prod/releases/20210103_212211 /home/h/hk/hkn/hknweb/prod/current`
+
+5. Run `systemctl --user restart hknweb.service` to restart the Server
+
 ## Details
 
 Deployment will be run using [fabric][fabric], a Python SSH task runner.
@@ -75,13 +101,18 @@ The OCF's documentation for running apps can be found [here][ocf].
 
 Our public-facing domains are:
 - Production: https://hkn.eecs.berkeley.edu
-- Test: https://dev-hkn-eecs-berkeley-edu.dev-apphost.ocf.berkeley.edu/.
+- Test: https://dev-hkn.eecs.berkeley.edu
 
 ### Dependencies
 Nothing! You should have already installed everything in [[setup|Setup]].
 
 ### Instructions
-From the pipenv virtual environment, run the command:
+
+***
+
+[NOTE: This command does not work as of January 3, 2021. This is an old command. Will post once an equivalent is found. For now, the above "fab deploy" and similar commands should suffice, and if another SSH destination is needed, edit the "user" and "host" part in `hkn_defaults` inside `fabfile.py`]
+
+From the .venv Virtual Environment, run the command:
 ```sh
 fab -R <environment> -H hkn@apphost.ocf.berkeley.edu deploy
 ```
@@ -91,6 +122,10 @@ We will have two environments:
 - `test`: testing, publicly visible, but may be wiped
 
 We will push proposed changes to `test`, and finally to `prod` once the changes are confirmed working.
+
+***
+
+As of January 3, 2021, the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ### Tasks
 So what do we need to get deployment working?
@@ -127,6 +162,8 @@ What this means is that the folder structure in the deploy server (apphost.ocf.b
         shared/
         repo/
 ```
+
+`<release symlink>` means that a website code timestamped folder is symlinked (similar to your conventional "shortcuts" or "alias") located inside `releases/`
 
 #### Reloading
 Our website runs using [gunicorn][gunicorn], and is managed by systemd (see the [Ubuntu][ubuntu-systemd] and [Arch Linux][arch-systemd] docs). When we deploy a new version of the website, we have to restart it using systemd:
