@@ -18,20 +18,18 @@ This will involve the following topics:
 
 ## Creating an application
 
-We'll first create a new project folder, with a [[pipenv|setup]] virtual environment:
+We'll first create a new project folder, with a [[venv|setup]] virtual environment:
 
 ```sh
-mkdir hknevents
-cd hknevents
-pipenv --three
-pipenv install django
-pipenv shell
+source .venv/bin/activate
+mkdir hknwebappname
+cd hknwebappname
 ```
 
 With Django installed, we can now create the Django project:
 
 ```sh
-django-admin startproject hknevents ./
+django-admin startproject hknwebappname ./
 ```
 
 If this didn't work, see the [django-admin troubleshooting page][dj-troubleshoot] page.
@@ -52,7 +50,7 @@ hknevents/
 
 To check the project works, `cd` into the outer `hknevents` and run:
 ```sh
-python manage.py runserver
+make dev
 ```
 
 You should see the following output:
@@ -82,7 +80,7 @@ If you would like to make an admin account locally, simply run
 ```sh
 make createsuperuser
 ```
-which is short for
+which is short for (or a Makefile abstraction of)
 ```sh
 python manage.py createsuperuser
 ```
@@ -105,9 +103,16 @@ You will be prompted to enter some login info, and then you can access the admin
 The server will automatically reload when you change Python files. If you change other files, like HTML templates,
 you may have to restart the server manually (Ctrl-C to kill).
 
-## Creating the events app
+## Creating the app
 
-TODO
+There is a lot to cover for creating the app
+
+The main overview is that you need to create "models" as Tables in the backend in order to use with the "views" that map to the HTML inside the templates folder
+
+URLs to the app is handled by the "urls.py"
+
+Feel free to follow along in this Django Onboarding tutorial created by CompServ for creating the Exam App:
+https://drive.google.com/drive/folders/1h0Sy_gGQ5XS-hb3Xki85ps0ZOnYo2iNb?usp=sharing
 
 ## Advanced topics
 
