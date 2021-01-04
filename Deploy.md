@@ -37,7 +37,7 @@ This means that, by default your commits **must be pushed to the "compserv" repo
 
 It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
 
-As of January 3, 2021, the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
+As of January 3, 2021, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ## Custom deploys
 
@@ -125,7 +125,7 @@ We will push proposed changes to `test`, and finally to `prod` once the changes 
 
 ***
 
-As of January 3, 2021, the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
+As of January 3, 2021, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ### Tasks
 So what do we need to get deployment working?
