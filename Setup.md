@@ -8,7 +8,7 @@ You don't know what you are doing, but want to work quickly.
 
 ### Dependencies
 
-Install Git, VirtualBox and Vagrant.
+Install Git, VirtualBox (use older version: 6.0.14), and Vagrant.
 
 VirtualBox will allow you to run a *virtual machine* on your computer. We use this to run a
 Linux machine, which will allow us to install libraries and tools more easily in a controlled
