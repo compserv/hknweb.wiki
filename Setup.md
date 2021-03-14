@@ -20,7 +20,7 @@ installing the right Python tools, setting up the database, and installing the p
 
 * If you forget to turn on Administrator and the Vagrant setup is not successful, you will have to exit the Virtual Machine (with `exit` or `ctrl`+`D` for Windows) and `vagrant destroy` your setup, and try again **as admin**.
 
-* You might get an error on the side below. You can fix this by Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off`
+* You might get an error on the side below. You can fix this by Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off` ([virtualbox.org thread to follow](https://forums.virtualbox.org/viewtopic.php?f=1&t=62339))
 ```
 There was an error while executing `VBoxManage`, a CLI used by Vagrant
 for controlling VirtualBox. The command and stderr is shown below.
@@ -110,6 +110,12 @@ Django will also require a working copy of MySQL (or MariaDB) for deployment. De
 ## Development
 
 When you `ssh` into your machine, you may access the files with:
+
+(The one below only works if you start from the directory you directly "ssh" to (the "~" directory)
+```
+cd hknweb
+```
+OR
 ```
 cd ~/hknweb
 ```
