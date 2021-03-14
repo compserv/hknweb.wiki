@@ -2,10 +2,6 @@ Web development is fiendishly complex. There is code, tools for managing code, a
 
 You have two options to setup your computer to develop on the website: the easy way, or the hard way.
 
-## The Easy Way
-
-You don't know what you are doing, but want to work quickly.
-
 ### Dependencies
 
 Install Git, VirtualBox (use older version: 6.0.14), and Vagrant.
@@ -17,9 +13,27 @@ environment.
 Vagrant does this installation: creating a (small) virtual machine with the right version of Linux,
 installing the right Python tools, setting up the database, and installing the project libraries.
 
+------------------------------
+### Windows Users
+* **NOTE**: **Windows machine** users MUST open their Terminal as **Administrator**
+* We have success of the setup completing on Windows Command Prompt, Windows Git Bash, and Windows Linux Subsystem (WSL). Regardless, you must open them as Admin via a right click! Same with Windows Terminal if you use that.
+
+* If you forget to turn on Administrator and the Vagrant setup is not successful, you will have to exit the Virtual Machine (with `exit` or `ctrl`+`D` for Windows) and `vagrant destroy` your setup, and try again **as admin**.
+
+* You might get an error on the side below. You can fix this by Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off`
+```
+There was an error while executing `VBoxManage`, a CLI used by Vagrant
+for controlling VirtualBox. The command and stderr is shown below.
+
+Command: ["startvm", "3e703a10-ae97-4ef6-80fa-bf959a3905dc", "--type", "headless"]
+
+Stderr: VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS
+```
+------------------------------
+
 ### Instructions
 
-Once you've installed these two programs, clone the repository to your computer:
+Once you've installed the above two programs, clone the repository to your computer:
 
 ```sh
 git clone https://github.com/compserv/hknweb
@@ -43,18 +57,16 @@ machine, you may `ssh` in, just as you might access the Berkeley lab machines:
 vagrant ssh
 ```
 
-To turn off the virtual machine, run
+--------
+### Aside: Other Vagrant Machine Commands
+* To turn off the Virtual Machine, run `vagrant halt` in your machine's terminal (not the Vagrant terminal) which will attempt to safely shutdown the virtual machine, or kill it otherwise.
 
-```
-vagrant halt
-```
+* To exit your Virtual Machine, you can run:
+    * `exit` from the Vagrant Terminal
+    * `ctrl` + `D` on Windows and Mac (contrary to "cmd")
 
-which will attempt to safely shutdown the virtual machine, or kill it otherwise.
-
-## The Hard Way (Manual)
-
-This approach requires less space, and is faster if your computer already has Python
-and GNU Make installed (i.e. most GNU/Linux machines.)
+* To destroy your Virtual Machine for some reason: `vagrant destroy`, which will destroy your Virtual Machine setup, but not your code and files 
+--------
 
 Developing on `hknweb` requires a virtual environment so that every developer has the exact same development environment i.e. any errors that a developer has is not due to difference in configuration. We will be using Python's built-on [`venv`](https://docs.python.org/3/library/venv.html) to make our virtual environment. This command creates our virtual environment.
 ```sh
@@ -92,12 +104,16 @@ On Linux, this is `~/.local/bin`, and on Windows, this is `AppData\Roaming\Pytho
 $ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
 ```
 
-Django will also require a working copy of MySQL (or MariaDB).
+Django will also require a working copy of MySQL (or MariaDB) for deployment. Development just needs SQLite3.
 
 
 ## Development
 
 When you `ssh` into your machine, you may access the files with:
+```
+cd ~/hknweb
+```
+OR
 ```
 cd /home/vagrant/hknweb
 ```
