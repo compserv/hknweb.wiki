@@ -204,7 +204,7 @@ Tachyons encourages specifying CSS classes in the HTML, which means content and 
 [http]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods
 [html]: https://developer.mozilla.org/en-US/docs/Web/HTML
 [status]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status
-[dj-templates]: https://docs.djangoproject.com/en/2.1/topics/templates/
-[dj-render]: https://docs.djangoproject.com/en/2.1/topics/http/shortcuts/#render
+[dj-templates]: https://docs.djangoproject.com/en/2.2/topics/templates/
+[dj-render]: https://docs.djangoproject.com/en/2.2/topics/http/shortcuts/#render
 [tachyons]: https://tachyons.io/
-[dj-template-ref]: https://docs.djangoproject.com/en/2.1/ref/templates/language/
+[dj-template-ref]: https://docs.djangoproject.com/en/2.2/ref/templates/language/
