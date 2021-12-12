@@ -31,13 +31,13 @@ The `prod` deploy config (in the fabfile) will fetch the `compserv/hknweb` repo'
 
 Then the timestamped folder will be linked to `~/hknweb/prod/current` and then restart the server (via `systemctl` [(see "Reloading")](#reloading))
 
-This means that, by default your commits **must be pushed to the "compserv" repo under the "master" branch** before deploying. It does not copy the code from your computer.
+This means that, by default, your commits **must be pushed to the "compserv" repo under the "master" branch** before deploying. It does not copy the code from your computer.
 
 > Note: this does not require SSH access to the Github repo, only SSH access to the apphost.
 
 It is *highly recommended* that the [Travis CI job](https://travis-ci.org/compserv/hknweb/) be allowed to complete. This automatically sets up the latest commits on a brand-new Ubuntu 16.04 VM: installing dependencies, running SQL migrations, and running the Django system check (tests WIP). This offers confirmation (but not a guarantee) that the deployed code will run successfully.
 
-As of January 3, 2021, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
+During the development of features to the Django website, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ## Custom deploys
 
@@ -61,12 +61,10 @@ targets = {
  }
 ```
 
-Then modify the namespace configuration at the bottom to use your new target:
-```py
-ns.configure(configs['custom-target'])
+Then select the custom target by using the custom made `--target` flag (not part of fab) [By default, the `prod` target is used]## 
 ```
-
-TODO: make this a command-line selectable target.
+fab deploy --target custom-target
+```
 
 ## Rollback to Past Version
 
@@ -125,7 +123,7 @@ We will push proposed changes to `test`, and finally to `prod` once the changes 
 
 ***
 
-As of January 3, 2021, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
+During Development, the "fab" script is written where the `hknweb` website will always deploy to https://dev-hkn.eecs.berkeley.edu
 
 ### Tasks
 So what do we need to get deployment working?
