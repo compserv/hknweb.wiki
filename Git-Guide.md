@@ -9,15 +9,21 @@ Even if you can already use Git, there are two reasons you should read this foll
 
 As a side note, if you're a fan of GUIs, you might want to consider downloading a GUI for interacting with Git. One great choice is [Sourcetree](https://www.sourcetreeapp.com). If you use Sourcetree, all your changes and Git history can be easily visualized, and the commands will be more accessible without memorizing all the commands and their flags in the terminal. However, this GUI is _not_ more powerful than Git. The terminal version of Git is even more powerful; you just need to do some digging to discover all the functionalities. So if you're a fan of hacker-style maximum efficiency, you can stick to the terminal for now.
 
+On another note, you should skim this resource. The more experienced CompServ officers and alumni can advise you what commands to use as well as long you ask.
+
+## Other Resources
+* Git guide by CS 61B Fall 2021: https://inst.eecs.berkeley.edu/~cs61b/fa21/docs/using-git.html
+    * Look at Sections A, B, C, and F
+
 ## Proper Git Hygiene
 
 As a foreword, these are just general guidelines. There will often be scenarios when it makes more sense to violate some of these guidelines, or it will simply take too much time to correct a violation. For example, if you implement A, then implement B, then realize you forgot to do something for A, it may be too big a hassle to rebase your history to put the second part of A before B. Then it's fine to just put that last bit in a commit after B.
 
 ### General procedure
 
-Do not work directly on the main repo. Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `compserv/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask "Why?" I ask, "Why not?" It's not like good hygiene is a big hassle.
+Do not work directly on the main repo! Fork the repo and do all work on your fork. If multiple people are working on a large project, it is okay to put that work in a branch of the main repo. Otherwise, keep your fork's master branch in sync with `compserv/master`, and do all of your work in your fork's other branches. For example, you might implement an rsvp bug fix in `origin/rsvp-bug` on your local fork. Create a separate branch for each independent project. This might seem unnecessary, but it keeps things much cleaner. If you ask "Why?" I ask, "Why not?" It's not like good hygiene is a big hassle.
 
-Pull from `compserv/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging. Also, NEVER force push to the main repo, though it's okay to force push to your own fork occasionally.
+Rebase / Merge from `compserv/master` often, at the very least before you make a pull request. Fix all merge conflicts and migration conflicts before merging. Also, **NEVER force push** to the main repo, though it's okay to force push to your own fork occasionally.
 
 ### Committing
 
@@ -29,13 +35,7 @@ Also, it is good to review your changes before committing, and test your code be
 
 Commit messages should be descriptive but brief. If there is a lot going on, you can have a title followed by a paragraph containing details, separated by a blank line. The message should be capitalized and begin with a present-tense verb, such as `"Fix bug in candidate that RSVPs can't be deleted"`. You might think these are arbitrary unnecessary rules. To which I again say, "Why not?" If there's no reason to not follow these rules, just do it. The commit history will look a lot cleaner.
 
-## Useful Git Commands
-
-I was going to call this section "Advanced Git Commands," but that just sounds daunting. These "advanced commands" aren't actually difficult to use at all. Most people just don't bother to learn about them. It is true that all those commands take a while to memorize, but it's totally worth it. Or you could just use Sourcetree.
-
-Now, I'm not gonna explain all of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
-
-### What is Git history?
+## What is Git history?
 
 First you must understand how Git works. It doesn't just save your changes. It saves the entire history tree. Technically it's a history directed acyclic graph. So how does it work?
 
@@ -60,6 +60,26 @@ Okay, now that you have a good idea of how this works, we need to explain branch
 What is `HEAD`? This is where you are right now. All the files you see in your repo, their state are the state of files in the commit that `HEAD` points to.
 
 This is all very abstract, so make sure to check out [this interactive visualization](https://git-school.github.io/visualizing-git/). When reading about the following commands, enter them into the visualization to see what happens.
+
+## Common Git Commands
+
+These are some commands that you should know know and are used for the majority of the time in CompServ and in life. Of course, there are still tons of other git commands not listed in this document, but hopefully this is enough for you to go off of now.
+
+- `add`
+- `rm [-r]`
+- `commit [-m]`
+- `status`
+- `fetch`, `merge`, `rebase`, `pull`, `push [--force]` or `push -f`
+- `branch`
+- `checkout`
+- `checkout -b`
+- Use of wildcards, such as `.`, `..`, `*`, `-A`
+
+## Useful and Niche Git Commands
+
+These "advanced commands" aren't actually difficult to use at all, but are rarely used (hence "niche"). Most people just don't bother to learn about them. It is true that all those commands take a while to memorize, but it's totally worth it. Or you could just use Sourcetree.
+
+Now, I'm not gonna explain all of these commands in detail. You should google each one. We live in the Internet age. I believe in you.
 
 ### reset
 
@@ -149,18 +169,17 @@ This command can select any arbitrary commit add shove it into your own branch.
 
 `git reset --hard` only resets tracked changes. To get rid of untracked (but not ignored) files, run `git clean`. The flag `-f` must be used to make sure you don't delete things by accident. It's good practice to do a dry run first with `-n`.
 
-### Other stuff
+## Rebase vs Merge
 
-These are some commands that you likely already know, but I'll list them here in case you haven't heard of some of them. Of course, there are still tons of other git commands not listed in this document, but hopefully this is enough for you to go off of now.
+As mentioned before, rebasing allows you to stay in sync with other branches by applying all the commits starting from the most common commit (called a "split point") and then applying your commits from that split point along your current branch on top of the commits from the other branch.
 
-- `add`
-- `rm [-r]`
-- `commit [-m]`
-- `status`
-- `fetch`, `merge`, `pull`, `push [--force]`
-- `branch`
-- `checkout -b`
-- Use of wildcards, such as `.`, `..`, `*`, `-A`
+![](https://pbs.twimg.com/media/DQZemHpVoAAof6G.jpg)
+
+However, since we aren't a full-fledged software company, sometimes it's just easier to Merge, especially if there are changes made over time as well since the start of your project / feature. Just try either and revert worst case scenario.
+
+However, rebase just creates a cleaner git history.
+
+The only restriction is that YOU ONLY DO IT ON **YOUR OWN FORK.**
 
 ## Working with Forks
 
@@ -178,8 +197,8 @@ Credit to [Justin James](https://digitaldrummerj.me/git-syncing-fork-with-origin
 
 e.g. `git remote add upstream https://github.com/compserv/hknweb.git` to set Compserv HKNWeb as the upstream
 
-### Merging upstream repo into your fork
+### Merging or Rebasing upstream repo into your fork
 1. `git fetch upstream`
 2. `git checkout master`
-3. `git merge upstream/master`
+3. `git merge upstream/master` or `git rebase upstream/master`
 4. `git push origin master`
