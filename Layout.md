@@ -5,7 +5,7 @@ Where can I find what I'm looking for?
 Path             | Description
 ---------------- | ------------
 `hknweb/`        | The root application (hknweb)
-`keyrings/live/` | GPG keyring, for authorizing access to encrypted secrets
+`keyrings/live/` | GPG keyring, for authorizing access to encrypted secrets (Production Server Only)
 
 ## Config files
 
@@ -16,15 +16,21 @@ File            | Description
 .pre-commit-config.yaml | [pre-commit](https://pre-commit.com/) style enforcement (optional)
 LICENSE         | Legal license: open source, enforced by law
 Makefile        | Task running
-Pipfile         | Python (pip) dependencies
-Pipfile.lock    | Python (pip) dependencies, locked to a specific version
 README.md       | General introduction file
 Vagrantfile     | Vagrant virtual machine config
 bbtest.txt.gpg 	| [blackbox][blackbox] test file
-db.cnf          | Database config (?)
 manage.py       | Django task runner
 pytest.ini      | pytest test config
 tox.ini         | tox test config (on multiple Python versions)
+
+## Other Tool Files
+
+File            | Description
+--------------- | ------------
+.travis.yml     | Travis script for Travis CI build testing
+fabfile.py      | Fabric deployment scripts
+
+
 
 ## Python modules
 
@@ -38,7 +44,7 @@ from hknweb import settings
 
 Implies:
 - The `hknweb` *module* exists
-- `hknweb` has some *object* named `settings
+- `hknweb` has some *object* named `settings`
 
 In the simplest case, this might mean `hknweb` is the *file* `hknweb.py`, and `settings` is an *object* is in that file:
 
@@ -65,7 +71,7 @@ Then `from hknweb import settings` means to import the `settings` module from `h
 
 ## Django apps
 
-A Django project, is structured with the following:
+A Django project is structured with the following:
 - [Settings][settings]: global settings, like what database to use, HTTPS options, what port to serve on, etc.
 - [WSGI][wsgi]: the Python web server gateway interface, allowing Django to work with any other web server (apache, nginx, gunicorn)
 - [Apps][apps]: self-contained units of logic
@@ -79,15 +85,15 @@ And each **app** has the following files:
 
 Those of you experienced with other web frameworks might recognize this pattern as MVC (Model-View-Controller),
 where we split logic into the model (data), view (page), and controller (logic). Django labels them differently,
-splitting it into the model (data), template (page), and view (logic), but the idea is the same.
+splitting them into the model (data), template (page), and view (logic), but the idea is the same.
 
 You may also encounter the following files:
 - `admin.py`: usually used to register classes, so instances can be created from the admin web interface
 - `forms.py`: form classes
 - `tests.py`: automated testing of database consistency
 
-[apps]: https://docs.djangoproject.com/en/2.1/ref/applications/
-[settings]: https://docs.djangoproject.com/en/2.1/ref/settings/
-[wsgi]: https://docs.djangoproject.com/en/2.1/howto/deployment/wsgi/
+[apps]: https://docs.djangoproject.com/en/2.2/ref/applications/
+[settings]: https://docs.djangoproject.com/en/2.2/ref/settings/
+[wsgi]: https://docs.djangoproject.com/en/2.2/howto/deployment/wsgi/
 [modules]: https://docs.python.org/3.7/tutorial/modules.html
 [blackbox]: https://github.com/StackExchange/blackbox
