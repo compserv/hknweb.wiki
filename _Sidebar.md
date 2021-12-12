@@ -2,6 +2,7 @@
 - [[Basics|basics]]
     - [[Web 101 | Web 101]]
     - [[Database Management | Database Management System (SQL and Tables Design)]]
+- [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)|Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
 - [[Setup|setup]]
 - [[Development|development]]
 - [[Contribution Procedure|Contribution Procedure]]
