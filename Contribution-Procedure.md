@@ -16,7 +16,26 @@ When you add code to the website (or any similar CompServ repo), you should foll
 
 ## Merging into Compserv
 
-1. Rebase or Merge from `compserv/master` if your branch is out of date, and fix any merge conflicts.
+1. Rebase or Merge your origin's `master` with `compserv/master` if there are changes since you started your project Example git commands:
+    ```
+    git remote add upstream <COMPSERV-REPO-URL>  # Do this line if you haven't yet added a CompServ repo upstream (with the ".git" in the end)
+    
+    git fetch upstream                           # Fetch from "upstream", or CompServ repo
+    git checkout master                          # go to your local "origin" master branch
+    
+    git rebase upstream/master                   # rebase / merge your master with upstream/master
+    # OR
+    git merge upstream/master
+    ```
+
+2. Rebase or Merge your origin's `master` to your **project branch** if your branch is out of date, and fix any merge conflicts. Example git commands are:
+    ```
+    git checkout <BRANCH>      # go to your BRANCH
+    
+    git rebase master          # rebase / merge your current branch (HEAD on BRANCH) with master
+    # OR
+    git merge master
+    ```
 
 2. On the Compserv repository, create a new Pull Request from your fork's branch to `compserv/master`. Title it with your fixes and/or creations. Link any related issues.
 
@@ -43,7 +62,7 @@ When you add code to the website (or any similar CompServ repo), you should foll
 (content from https://help.github.com/en/github/collaborating-with-issues-and-pull-requests/checking-out-pull-requests-locally)
 
 1. To test the functionality of the Pull Request, it is best to run the requester's code onto your computer. There are two ways to do this, with (i) being recommended and easiest:
-    1. Clone the Requester's Repo and Get the Pull Request's Branch. You will first `git clone <REQUESTER_URL>` and `git checkout <BRANCH>`. You can see which branch is used on the top of the Pull Request: "<REQUESTER> wants to merge 8 commits into compserv:master from <BRANCH>".
+    1. Clone the Requester's Repo and Get the Pull Request's Branch. You will first `git clone <REQUESTER_URL>` and `git checkout <BRANCH>`. You can see which branch is used on the top of the Pull Request: `"<REQUESTER> wants to merge 8 commits into compserv:master from <BRANCH>"`.
     2. To do this, navigate to the pull request, scroll down to the big button that says `Merge Pull Request`, and click `command line instructions` to the right of it. Follow these instructions to make a copy of the PR onto your computer. 
 
 2. Although you have the option to make edits and merge your changes, we typically do not do this. Instead, view `Files Changed`, where you can see the changes in the code itself and add your review directly referencing pieces of the code itself. Doing this greatly helps the requester understand exactly what in their code needs to be changed.
