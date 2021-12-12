@@ -2,7 +2,7 @@ When you add code to the website (or any similar CompServ repo), you should foll
 
 > Context: Around Fall 2019 and Spring 2020, the code contribution to hknweb was a mess. In particular, no one would review Pull Requests when they came in. Contributors assigned two to four reviewers, and none of them would review the pull request for weeks.
 
-## Before Development
+## Before Starting Development
 
 1. Create a fork of the Github repository, if you haven't done so yet.
 
