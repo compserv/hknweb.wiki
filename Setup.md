@@ -6,7 +6,10 @@ You have two options to setup your computer to develop on the website: the easy 
 
 **`Mac M1 users or ARM computers`: VirtualBox will not work on the ARM architecture, including M1. Docker using Vagrant exists but currently is not supported and tested. Alternatively, you can create a venv Virtual Environment without the Virtual Machine for now.**
 
-Install Git, VirtualBox, and Vagrant.
+Install the following:
+* [Git](https://git-scm.com/download/win)
+* [Vagrant](https://www.vagrantup.com/)
+* [VirtualBox](https://www.virtualbox.org/)
 
 VirtualBox will allow you to run a *virtual machine* on your computer. We use this to run a
 Linux machine, which will allow us to install libraries and tools more easily in a controlled
@@ -22,16 +25,6 @@ installing the right Python tools, setting up the database, and installing the p
     * Vagrant no longer works on Windows Linux Subsystem (WSL).
 
 * If you forget to turn on Administrator and the Vagrant setup is not successful, you will have to exit the Virtual Machine (with `exit` or `ctrl`+`D` for Windows) and `vagrant destroy` your setup, and try again **as admin**.
-
-* You might get an error on the side below. You can fix this by Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off` ([virtualbox.org thread to follow](https://forums.virtualbox.org/viewtopic.php?f=1&t=62339))
-```
-There was an error while executing `VBoxManage`, a CLI used by Vagrant
-for controlling VirtualBox. The command and stderr is shown below.
-
-Command: ["startvm", "3e703a10-ae97-4ef6-80fa-bf959a3905dc", "--type", "headless"]
-
-Stderr: VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS
-```
 ------------------------------
 
 ### Instructions
@@ -169,3 +162,26 @@ $ make createsuperuser
 
 You will be prompted for some login info, after which you should be able to access
 the admin interface with your super user credentials at `http://localhost:3000/admin`.
+
+## FAQ
+This is a compilation of past errors and how they were solved.
+
+### "[Errno 71] Protocol error 'lib' -> '/home/vagrant/hknweb/.venv/lib64'"
+![image](https://user-images.githubusercontent.com/46059916/140850935-fcef93ba-6ad2-4d63-a133-da959d986a70.png)
+- https://github.com/pypa/pipenv/issues/2084
+- https://stackoverflow.com/questions/24640819/protocol-error-setting-up-virtualenvironment-through-vagrant-on-ubuntu
+
+### "VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS"
+```
+There was an error while executing `VBoxManage`, a CLI used by Vagrant
+for controlling VirtualBox. The command and stderr is shown below.
+
+Command: ["startvm", "3e703a10-ae97-4ef6-80fa-bf959a3905dc", "--type", "headless"]
+
+Stderr: VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS
+```
+- Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off`
+- https://superuser.com/questions/1502529/call-to-whvsetuppartition-failed-error-success-last-0xc000000d-87-verr-nem-v -> see "Simon"'s response
+
+### M1 Macs
+![image (1)](https://user-images.githubusercontent.com/46059916/140851262-e65a481a-9c0a-4e99-b09f-fe0c98f55194.png)
