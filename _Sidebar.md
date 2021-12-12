@@ -1,5 +1,7 @@
 **Guide**
 - [[Basics|basics]]
+    - [[Web 101 | Web 101]]
+    - [[Database Management | Database Management System (SQL and Tables Design)]]
 - [[Setup|setup]]
 - [[Development|development]]
 - [[Contribution Procedure|Contribution Procedure]]
