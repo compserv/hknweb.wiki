@@ -49,9 +49,18 @@ If you're more of a visual person, there is also Harvard's lecture on Django tha
     * Usually this is a design choice where consultation with other CompServ members and domain knowledge is needed to know which one is best
 * Importing data from other Data Models: https://stackoverflow.com/questions/43847173/cannot-import-models-from-another-app-in-django
     * Read the Checkmarked answer
+* Form as_p: https://www.geeksforgeeks.org/form-as_p-render-django-forms-as-paragraph/ 
 * Django Permission + Login Decorators:
     * `permission_required`: https://docs.djangoproject.com/en/3.1/topics/auth/default/#the-permission-required-decorator 
     * `login_required`: https://docs.djangoproject.com/en/3.1/topics/auth/default/#the-login-required-decorator 
+* Django Authentication Views: https://docs.djangoproject.com/en/3.1/topics/auth/default/#module-django.contrib.auth.views 
+    * Only the following sections:
+        * Authentication Views
+            * Using the views
+            * All authentication views
+                * `class LoginView`
+                * `class LogoutView`
+                * other sections optional
 
 ## Archived Development Tutorials
 * [[Django Development Tutorial (old)|Django Development Tutorial (old)]]
