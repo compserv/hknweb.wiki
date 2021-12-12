@@ -1,3 +1,5 @@
+These tutorials don't replace one or the other. Each covers some base materials with each other, but some cover additional materials different from the other. Skim each one and see what you learn from them!
+
 ## Django Polls Tutorial
 Django has a comprehensive polls app tutorial that contains most of what you need to know to get started on Django and our code base
 
