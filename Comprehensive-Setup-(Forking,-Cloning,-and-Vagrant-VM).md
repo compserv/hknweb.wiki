@@ -1,3 +1,5 @@
+**NOTICE: Please read the guide first before starting!!! Be familiar with the steps you will do before doing it!**
+
 1. Make sure “Git” works and it is connected to your GitHub Account (there is a way to do this later on in this step-by-step guide [see (*)])
 2. Go to the repo main page here: https://github.com/compserv/hknweb
 3. In the top-right corner of the page, click **Fork**.
