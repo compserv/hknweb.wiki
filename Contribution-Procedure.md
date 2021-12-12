@@ -6,7 +6,7 @@ When you add code to the website (or any similar CompServ repo), you should foll
 
 1. Create a fork of the Github repository, if you haven't done so yet.
 
-2. Clone your forked repository locally to a computer, if you haven't done so yet.
+2. Clone your forked repository locally to a computer, if you haven't done so yet. (If you haven't done these two steps, you can look at the [[Comprehensive Setup Guide | Comprehensive Setup (Forking, Cloning, and Vagrant VM)]] for details steps on what to do)
 
 3. Rebase from `compserv/master` to your `master` branch. Push the updated tip to `origin`. (There should be no conflicts, otherwise, you may have to merge and consult with other officers to determine what you changed and the next steps, like Pull Request from your `master`)
 
