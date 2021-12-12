@@ -4,7 +4,7 @@
     - [[Database Management | Database Management System (SQL and Tables Design)]]
 - [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)|Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
 - [[Setup|setup]]
-- [[Development|development]]
+- [[Django Development Tutorial|Django Development Tutorial]]
 - [[Contribution Procedure|Contribution Procedure]]
 - [[Layout|layout]]
 - [[Deployment|deployment]]
