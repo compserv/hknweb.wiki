@@ -4,7 +4,7 @@
 - [[Development|development]]
 - [[Contribution Procedure|Contribution Procedure]]
 - [[Layout|layout]]
-- [[Deployment|deploy]]
+- [[Deployment|deployment]]
 - [[Server Administration|sysadmin]]
 - [[Git Guide|Git Guide]]
 - [[Style|style]]
