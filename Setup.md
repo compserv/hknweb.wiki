@@ -4,7 +4,9 @@ You have two options to setup your computer to develop on the website: the easy 
 
 ### Dependencies
 
-Install Git, VirtualBox (use older version: 6.0.14), and Vagrant.
+**`Mac M1 users or ARM computers`: VirtualBox will not work on the ARM architecture, including M1. Docker using Vagrant exists but currently is not supported and tested. Alternatively, you can create a venv Virtual Environment without the Virtual Machine for now.**
+
+Install Git, VirtualBox, and Vagrant.
 
 VirtualBox will allow you to run a *virtual machine* on your computer. We use this to run a
 Linux machine, which will allow us to install libraries and tools more easily in a controlled
@@ -16,7 +18,8 @@ installing the right Python tools, setting up the database, and installing the p
 ------------------------------
 ### Windows Users
 * **NOTE**: **Windows machine** users MUST open their Terminal as **Administrator**
-* We have success of the setup completing on Windows Command Prompt, Windows Git Bash, and Windows Linux Subsystem (WSL). Regardless, you must open them as Admin via a right click! Same with Windows Terminal if you use that.
+* We have success of the setup completing on Windows Command Prompt, and Windows Git Bash. Regardless, you must open them as Admin via a right click! Same with Windows Terminal if you use that.
+    * Vagrant no longer works on Windows Linux Subsystem (WSL).
 
 * If you forget to turn on Administrator and the Vagrant setup is not successful, you will have to exit the Virtual Machine (with `exit` or `ctrl`+`D` for Windows) and `vagrant destroy` your setup, and try again **as admin**.
 
@@ -78,6 +81,8 @@ Next, we need to have our current terminal/shell use the virtual environment we 
 $ source .venv/bin/activate
 ```
 
+Because the Virtual Machine is Linux, we use the forward-slash "/" (Windows uses backslash "\").
+
 Finally, we need to install all of our dependencies:
 ```sh
 $ make install
@@ -97,12 +102,14 @@ $ make dev                      # start local web server
 $ vagrant halt                  # after developing, shut down our virtual machine
 ```
 
-Without sudo privileges, you will need to add the binary location to your `PATH` variable.
-On Linux, this is `~/.local/bin`, and on Windows, this is `AppData\Roaming\Python\bin`.
-
-```sh
-$ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
-```
+> Below is not used recently, but retained until more info is needed
+> 
+> Without sudo privileges, you will need to add the binary location to your `PATH` variable.
+> On Linux, this is `~/.local/bin`, and on Windows, this is `AppData\Roaming\Python\bin`.
+>
+> ```sh
+> $ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
+> ```
 
 Django will also require a working copy of MySQL (or MariaDB) for deployment. Development just needs SQLite3.
 
@@ -126,6 +133,9 @@ cd /home/vagrant/hknweb
 
 This folder in the virtual machine is synced with the copy on your computer: edits in one will be instantly transferred to the other. This means you can edit your computer's copy normally with Sublime Text (or some other editor / IDE), and run commands through your terminal's ssh.
 
+
+> Below is not used recently, but retained until more info is needed
+> 
 >#### Developing on Debian
 > Our current Vagrant boxes use Ubuntu (hkn-rails uses [`ubuntu/trusty64`][box-trusty64], hknweb uses [`ubuntu/xenial64`][box-xenial64]), but pending changes will switch them over to [`debian/jessie64`][box-jessie64], and later `debian/stretch64` when the OCF completes its Debian upgrade.
 >
