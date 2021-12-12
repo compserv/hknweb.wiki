@@ -2,13 +2,16 @@
 
 This project will likely outlive many iterations of lead maintainers. I'd like for this project, and the committee, to implement the best lessons from its predecessors and peers: past HKN practices, OCF practices, and the wider open-source community and its trials.
 
-I will avoid specifying code-of-conduct practices for now, trusting future maintainers to avoid conflict when possible, and to invest in new developers over short-term progress.
+I will avoid specifying code-of-conduct practices, for now, trusting future maintainers to avoid conflict when possible and to invest in new developers over short-term progress.
 
 [@jameslzhu](https://github.com/jameslzhu)
 
 ## Leadership
 
-TODO
+* Have a Project Manager oversee the operation and logistics of the CompServ committee
+    * This will be someone who has both experience and time to jumpstart ideas and help with immediate issues other committees have
+    * This person will manage the meetings so that there can be the communication of what is done and needs to be done
+* At the discretion of each committee, the circulation of each member holding a leadership role is fine, and a backup can be made as well
 
 ## Technical standards
 
