@@ -111,9 +111,6 @@ The main overview is that you need to create "models" as Tables in the backend i
 
 URLs to the app is handled by the "urls.py"
 
-Feel free to follow along in this Django Onboarding tutorial created by CompServ for creating the Exam App:
-https://drive.google.com/drive/folders/1h0Sy_gGQ5XS-hb3Xki85ps0ZOnYo2iNb?usp=sharing
-
 ## Advanced topics
 
 **I need to use the settings in secrets.py.**
