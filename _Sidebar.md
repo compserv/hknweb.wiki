@@ -5,6 +5,7 @@
 - [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)|Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
 - [[Setup|setup]]
 - [[Django Development Tutorial|Django Development Tutorial]]
+    - [[Supplemental Django Topics|Supplemental Django Topics]]
 - [[Contribution Procedure|Contribution Procedure]]
 - [[Layout|layout]]
 - [[Deployment|deployment]]
