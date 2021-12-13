@@ -6,3 +6,5 @@ What's a web application? What is a database? This section helps understand that
 
 - [[Web 101 | Web 101]]
 - [[Database Management | Database Management System (SQL and Tables Design)]]
+
+Need help getting started? Read the [[Recommended Onboarding Pacing Schedule]]
