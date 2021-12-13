@@ -1,3 +1,6 @@
+**Homepage**
+- [[Home]]
+
 **Guide**
 - [[Basics]]
     - [[Web 101]]
