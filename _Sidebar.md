@@ -6,6 +6,7 @@
 - [[Setup|setup]]
 - [[Django Development Tutorial|Django Development Tutorial]]
     - [[Supplemental Django Topics|Supplemental Django Topics]]
+- [[Other Software Engineering Useful Topics|Other Software Engineering Useful Topics]]
 - [[Contribution Procedure|Contribution Procedure]]
 - [[Layout|layout]]
 - [[Deployment|deployment]]
