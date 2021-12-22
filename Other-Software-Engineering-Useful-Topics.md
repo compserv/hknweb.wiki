@@ -1,6 +1,6 @@
 ## UI Design
 
-Credits for the videos and slides goes to Eric Paulo's Fall 2020 CS 160
+Credits for the videos and slides go to Eric Paulos' Fall 2020 CS 160
 
 Access CS 160 Lectures 2 and 7 here: https://drive.google.com/drive/folders/1F7Hp89Kc48oAi7vOcr8JPZPJ-GMJ2wkm 
 
