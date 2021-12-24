@@ -23,10 +23,12 @@ When you add code to the website (or any similar CompServ repo), you should foll
     git fetch upstream                           # Fetch from "upstream", or CompServ repo
     git checkout master                          # go to your local "origin" master branch
     
-    git rebase upstream/master                   # rebase / merge your master with upstream/master
-    # OR
-    git merge upstream/master
+    git rebase upstream/master
     ```
+
+    It is HIGHLY recommended you `rebase` rather than `merge` your fork's master. If you have to merge or make changes to your rebase, that means you made changes to your `master` branch.
+
+    If you have to make changes after `rebase`, attempt to fix the merges. If you need to, you can then consider `merge` by `git merge upstream/master`. Then make a new branch to keep the changes, having that branch point to what `master` is **at this point**, and then use `git branch -f master <COMPSERV-MASTER-COMMIT-ID>` and `git push -f` to 1) transfer your changes and edits onto another branch, and 2) keep your master up to date and consistent with `compserv/master`.
 
 2. Rebase or Merge your origin's `master` to your **project branch** if your branch is out of date, and fix any merge conflicts. Example git commands are:
     ```
