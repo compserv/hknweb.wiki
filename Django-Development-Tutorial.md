@@ -1,5 +1,8 @@
 These tutorials don't replace one or the other. Each covers some base materials with each other, but some cover additional materials different from the other. Skim each one and see what you learn from them!
 
+### Makefile Addendum
+Please note that CompServ has two settings: `dev` and `prod`, for "development" and "production", respectively. When you see a "manage.py" command in the tutorials or online resources, please see if there is an equivalent in the `Makefile` and use `make ...` to run that command instead. Otherwise, you will need to manually set the `HKNWEB_MODE` setting by putting it at the beginning, like this: `HKNWEB_MODE='dev' python ./manage.py ...`. Using the Makefile is also a safeguard to use the venv Python instead of your system's Python so that everything is done inside the virtual environment.
+
 ## Django Polls Tutorial
 Django has a comprehensive polls app tutorial that contains most of what you need to know to get started on Django and our code base
 
