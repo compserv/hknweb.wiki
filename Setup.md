@@ -4,7 +4,9 @@ You have two options to setup your computer to develop on the website: the easy 
 
 ### Dependencies
 
-**`Mac M1 users or ARM computers`: VirtualBox will not work on the ARM architecture, including M1. Docker using Vagrant exists but currently is not supported and tested. Alternatively, you can create a venv Virtual Environment without the Virtual Machine for now.**
+**`Mac M1 users or ARM computers`: VirtualBox will not work on the ARM architecture, including M1. Docker using Vagrant exists but currently is not supported and tested.**
+
+**For now, you can create a venv Virtual Environment without the use of a Virtual Machine. Simply follow all the below instructions and ignore any `vagrant ...` commands.**
 
 Install the following:
 * [Git](https://git-scm.com/download/win)
