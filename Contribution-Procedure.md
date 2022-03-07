@@ -72,3 +72,8 @@ When you add code to the website (or any similar CompServ repo), you should foll
     * You can also make the changes yourself and send them to the reviewer via Slack to review so they can push it.
 
 3. Additionally, for more general comments about the functionality of the code, you can go back to the `Conversations` tab and scroll all the way to the bottom of the page to leave a comment. These kinds of comments are warranted if something isn't working when you run the code, you have a general suggestion to make the PR better, you notice a frontend discrepancy with the rest of the website, etc.
+
+## Running Checklist to Look for During a Pull Request Review
+* Are certain functions and views given the correct permissions? (We want to avoid something like [this with Mass Checkoffs](https://github.com/compserv/hknweb/pull/413))
+* Would this be reasonably easy to read for future developers?
+* Can the original author defend their use of certain design choices, up to a reasonable MVP standard if necessary?
