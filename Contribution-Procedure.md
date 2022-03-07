@@ -2,6 +2,8 @@ When you add code to the website (or any similar CompServ repo), you should foll
 
 > Context: Around Fall 2019 and Spring 2020, the code contribution to hknweb was a mess. In particular, no one would review Pull Requests when they came in. Contributors assigned two to four reviewers, and none of them would review the pull request for weeks.
 
+Every now and then if features or bugs are not serious enough, or a feature is not urgent, we want to try and have another officer cross-check another by testing and/or reviewing the code
+
 ## Before Starting Development
 
 1. Create a fork of the Github repository, if you haven't done so yet.
@@ -57,7 +59,11 @@ When you add code to the website (or any similar CompServ repo), you should foll
 
 2. If the PR is urgent, review as soon as possible (use your judgement). Otherwise, review it within a week. A good time to go over PR reviews is after the weekly CompServ meetings. Look over the commits and files changed, and pull from the contributor's branch to test the code locally. Make comments asking for clarifications or justifications, and if warranted, request changes to be made or approve the pull request. Remember to publish your review.
 
+3. There will be some "LGTM analysis" checkers to check over the code style and provide a sanity check for some injection security bugs. Once both are checked off or have minor alerts, move on to the next step of this guide.
+
 3. When the contributor makes comments or changes, look over the changes. Make sure all of your points were satisfactorily addressed. Provide further comments or approve the PR.
+
+4. Once the PR is ready (and the two LGTM checkers are checked off or have minor alerts), you just write an "LGTM", and if no other comments have the original author merge it in.
 
 ## Details Regarding Reviewing a Pull Request
 
