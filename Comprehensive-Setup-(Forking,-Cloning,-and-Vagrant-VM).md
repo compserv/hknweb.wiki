@@ -4,7 +4,7 @@
 2. Go to the repo main page here: https://github.com/compserv/hknweb
 3. In the top-right corner of the page, click **Fork**.
 
-![Fork Button](https://docs.github.com/assets/cb-6294/images/help/repository/fork_button.jpg)
+![Fork Button](https://user-images.githubusercontent.com/29664484/175796819-1dd9ac04-b867-4866-8e21-1bd208ad83d2.png)
 
 4. Follow the screen prompts to Fork to ANY GitHub Account of your choice (personal or school-specific). If you get a selection of things to fork to, we recommend forking to the GitHub account itself.
     * But we do recommend using a GitHub you commonly use since switching GItHub accounts may be annoying
