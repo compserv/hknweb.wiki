@@ -14,6 +14,17 @@ On another note, you should skim this resource. The more experienced CompServ of
 ## Other Resources
 * Git guide by CS 61B Fall 2021: https://inst.eecs.berkeley.edu/~cs61b/fa21/docs/using-git.html
     * Look at Sections A, B, C, and F
+* Interactive Git Guide: https://learngitbranching.js.org/
+    * "Main":
+        * Recommended Sections (in order of priority): "Introduction Sequence", "Ramping Up", Level 2 of "Moving Work Around", Level 1 and 2 of "A Mixed Bag"
+        * Good to know: All sections of "Moving Work Around" and "A Mixed Bag"
+        * Great to Know: Level 1 of "Advanced Topics"
+        * Overkill: "Advanced Topics" (Level 2 and 3)
+    * "Remote":
+        * Recommended Sections: "Push & Pull -- Git Remotes!" (Level 1 - 3, 5 - 6, skip others)
+        * Good to Know: "To Origin and Beyond -- Advanced Git Remotes"
+    * If there is a command not used in this written guide, but used in the Interactive Git Guide, it may be more complicated / weird than necessary -- consult with experienced officers
+* Sandbox Interactive Visualization: https://git-school.github.io/visualizing-git/
 
 ## Proper Git Hygiene
 
