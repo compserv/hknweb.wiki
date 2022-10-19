@@ -21,7 +21,7 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
         * Article has other options too, but Winget is more out of the box. Next best thing is using Chocolatey which requires install of Chocolatey itself.
 * Miniconda (or Anaconda) + Python 3.7.3
     * Our server will also use Miniconda to allow for some flexibility in installing packages without having to wait for OCF to install them for us, like upgrading the Python version. As of Fall 2022, we currently use Python 3.7.3.
-    * Install instructions here: [README-CONDA.md](README-CONDA.md)
+    * Install instructions here: [[Setup Conda Environment]]
     * Commands Summary:
         * Initial setup: `conda create -n hknweb python=<VERSION>`, where VERSION is the Python version used by `hknweb`. Use `make conda` instead which does this for you.
         * Activate the conda environment with `conda activate hknweb` (do this every time you start developing on `hknweb`)
