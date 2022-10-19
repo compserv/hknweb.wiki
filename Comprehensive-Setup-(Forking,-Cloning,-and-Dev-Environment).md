@@ -21,11 +21,11 @@
         > “checkout” and “reset” do exist, but I sometimes do make code comparisons to see which options are better for me, plus the internet doesn’t always exist for me
         > It saved me a lot of headaches and it may save you some as well
 
-6. Open your Terminal and open the folder you just made in Step #5 (or wherever you want to place it) [On Mac and Linux, it’s usually just a “cd” on the git terminal]
+6. Open your Terminal (Windows `Git Bash` or Mac/Linux Terminal) and open the folder you just made in Step #5 (or wherever you want to place it) [it’s usually just a “cd” on the terminal]
 7. Follow the instructions to Clone from the Forked repository: [https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/cloning-a-repository#cloning-a-repository-using-the-command-line](https://docs.github.com/en/free-pro-team@latest/github/creating-cloning-and-archiving-repositories/cloning-a-repository#cloning-a-repository-using-the-command-line) 
     * You can choose to use GitHub Desktop or GitHub Terminal, but I do recommend taking this chance to understand the GitHub Terminal
     * (*) This is where you may be asked to login to your GitHub. Do so here.
-8. Follow the relevant instructions in your respective organization’s GitHub Repo to test out the Vagrant Setup
+8. Follow the relevant instructions in your respective organization’s GitHub Repo to test out the Development Environment Setup
     * It’s in the “wiki” tab on top, and then “Setup” under the “Gude” on the right Table of Contents 
         * [HKN Wiki's Setup Page](https://github.com/compserv/hknweb/wiki/Setup) 
         * Read the entire guide
