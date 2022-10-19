@@ -4,7 +4,7 @@ This is a clearinghouse for information on the Django website, and technical inf
 
 If you're:
 - **New to web dev**: Start the guide with [[Basics|basics]].
-- **Setting up your dev environment**: Instructions are in [[Setup|setup]]. Full Setup guide in [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
+- **Setting up your dev environment**: Instructions are in [[Setup|setup]]. Full Setup guide in [[Comprehensive Setup (Forking, Cloning, and Dev Environment)]]
 - **Learning Django**: Try the Django tutorial at [djangoproject.com/start][django]. The [Rails Decal homeworks][rails-decal] are an excellent guide to the parallel concepts in Ruby on Rails.
 - **Need a schedule to help you onboard**: Take a look at the [[Recommended Onboarding Pacing Schedule]]
 - **Building something new**: Read the [features list gdoc][features], or the **Design** sidebar section.
