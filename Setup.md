@@ -1,33 +1,32 @@
 Web development is fiendishly complex. There is code, tools for managing code, and tools for managing tools.
 
-You have two options to setup your computer to develop on the website: the easy way, or the hard way.
+## Prerequisites
+These are the software you are **required** to download and install. Unless noted, default settings are OK. Consult with officers on advice for preferences of certain settings.
 
-### Dependencies
+There are other ways to install the following items. The instructions here will provide the EASIEST and SUFFICIENT way to install them. Ultimately, it is up to you on how to get them and install them if you want to do a more centalized way (i.e. Chocolatey for Windows) or a fancy pants method (i.e. Build from Scratch).
 
-**`Mac M1 users or ARM computers`: VirtualBox will not work on the ARM architecture, including M1. Docker using Vagrant exists but currently is not supported and tested.**
+When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS. For obvious reasons, it doesn't include Windows.
 
-**For now, you can create a venv Virtual Environment without the use of a Virtual Machine. Simply follow all the below instructions and ignore any `vagrant ...` commands.**
-
-Install the following:
-* [Git](https://git-scm.com/download/win)
-* [Vagrant](https://www.vagrantup.com/)
-* [VirtualBox](https://www.virtualbox.org/)
-
-VirtualBox will allow you to run a *virtual machine* on your computer. We use this to run a
-Linux machine, which will allow us to install libraries and tools more easily in a controlled
-environment.
-
-Vagrant does this installation: creating a (small) virtual machine with the right version of Linux,
-installing the right Python tools, setting up the database, and installing the project libraries.
-
-------------------------------
-### Windows Users
-* **NOTE**: **Windows machine** users MUST open their Terminal as **Administrator**
-* We have success of the setup completing on Windows Command Prompt, and Windows Git Bash. Regardless, you must open them as Admin via a right click! Same with Windows Terminal if you use that.
-    * Vagrant no longer works on Windows Linux Subsystem (WSL).
-
-* If you forget to turn on Administrator and the Vagrant setup is not successful, you will have to exit the Virtual Machine (with `exit` or `ctrl`+`D` for Windows) and `vagrant destroy` your setup, and try again **as admin**.
-------------------------------
+* `git` and Terminal
+    * Unix systems usually have these out of the box
+        * Default terminal usually `zsh` or `bash`
+    * [Windows] [git bash](https://git-scm.com/downloads) **ONLY** (due to Makefile syntax)
+        * You can use the default options, **with one exception**: Select `Use Windows' default console window` in the **Configuring the terminal emulator** to use with Git Bash step. **Do not use "MinTTY"**.
+            * This is very important! If you do not select this option, your terminal won't work with Python!
+            * If you already have Git Bash installed before, just redownload and rerun the EXE (no need to uninstall, but you may if you want or need to) and go through all the options (it should keep what you previously selected). On the **Configuring the terminal emulator** page, select `Use Windows' default console window`.
+* `make` (GNU Make)
+    * Unix systems usually have this out of the box
+    * [Windows] Follow [instructions here using Winget](https://www.technewstoday.com/install-and-use-make-in-windows/#using-winget)
+        * **CORRECTION**: For **Steps 8 to 10**: Under `User variables` (top half section), click on `Path`, click on `Edit`, click on `New`, and enter `C:\Program Files (x86)\GnuWin32\bin`
+        * Article has other options too, but Winget is more out of the box. Next best thing is using Chocolatey which requires install of Chocolatey itself.
+* Miniconda (or Anaconda) + Python 3.7.3
+    * Our server will also use Miniconda to allow for some flexibility in installing packages without having to wait for OCF to install them for us, like upgrading the Python version. As of Fall 2022, we currently use Python 3.7.3.
+    * Install instructions here: [README-CONDA.md](README-CONDA.md)
+    * Commands Summary:
+        * Initial setup: `conda create -n hknweb python=<VERSION>`, where VERSION is the Python version used by `hknweb`. Use `make conda` instead which does this for you.
+        * Activate the conda environment with `conda activate hknweb` (do this every time you start developing on `hknweb`)
+        * Deactivate conda environment with `conda deactivate`
+        * Disable automatic `base` environment activation with `conda config --set auto_activate_base false`
 
 ### Instructions
 
@@ -37,124 +36,61 @@ Once you've installed the above two programs, clone the repository to your compu
 git clone https://github.com/compserv/hknweb
 ```
 
-Then, with a terminal, `cd` into your newly cloned repository and run Vagrant:
+Then, with a terminal, `cd` into your newly cloned repository:
 
 ```sh
 cd hknweb
-vagrant up
 ```
 
-This will download the virtual machine, turn it on, then set it up. You will only need to
-wait for setup once; in the future, you may turn it on with `vagrant up` and it will already
-be setup.
+Developing on `hknweb` requires a virtual environment so that every developer has the exact same development environment (i.e. Any errors that a developer has is not due to a difference in configuration). We will be using Conda Environments to make our virtual environment.
 
-Once the machine has booted, it will run in the background on your computer. To access the
-machine, you may `ssh` in, just as you might access the Berkeley lab machines:
+Others exist like Python's built-in [`venv`](https://docs.python.org/3/library/venv.html), but we won't use that here
 
-```
-vagrant ssh
-```
+Create your Conda environment if you haven't done so already (if you don't know, go ahead and run the command anyway, it will safely pass through and not do anything if it exists):
 
---------
-### Aside: Other Vagrant Machine Commands
-* To turn off the Virtual Machine, run `vagrant halt` in your machine's terminal (not the Vagrant terminal) which will attempt to safely shutdown the virtual machine, or kill it otherwise.
-
-* To exit your Virtual Machine, you can run:
-    * `exit` from the Vagrant Terminal
-    * `ctrl` + `D` on Windows and Mac (contrary to "cmd")
-
-* To destroy your Virtual Machine for some reason: `vagrant destroy`, which will destroy your Virtual Machine setup, but not your code and files 
---------
-
-Developing on `hknweb` requires a virtual environment so that every developer has the exact same development environment i.e. any errors that a developer has is not due to difference in configuration. We will be using Python's built-on [`venv`](https://docs.python.org/3/library/venv.html) to make our virtual environment. This command creates our virtual environment.
 ```sh
-$ make venv
+$ make conda
 ```
 
-Next, we need to have our current terminal/shell use the virtual environment we just created. We do this through:
+This will create a Conda environment to keep as a standard between development environments. You will only need to
+wait for setup once. In the future, you may turn it on with `conda activate hknweb` and it will already be setup.
+
+If you need to create your Conda environment from scratch, this command creates our Conda Environment completely from scratch: `make conda-scratch`
+
+Next, we need to have our current terminal/shell use the Conda environment we just created. We do this through:
 ```sh
-$ source .venv/bin/activate
+$ conda activate hknweb
 ```
 
-Because the Virtual Machine is Linux, we use the forward-slash "/" (Windows uses backslash "\").
-
-Finally, we need to install all of our dependencies:
+Finally, we need to install all of our dependencies into the Conda Environment (and not the main computer system):
 ```sh
 $ make install
 ```
 
 In summary, the setup looks like:
 ```sh
-$ vagrant up                    # boot up the vm
-$ vagrant ssh                   # enter into our vm
 $ cd hknweb                     # enter our main directory
-$ make venv                     # create our virtual environment
-$ source .venv/bin/activate     # enter our virtual environment
+$ make conda                    # create our Conda Environment
+$ conda activate hknweb         # enter our Conda Environment
 $ make install                  # install our dependencies
 $ make migrate                  # apply all database changes
 $ make permissions              # initialize our database
 $ make dev                      # start local web server
-$ vagrant halt                  # after developing, shut down our virtual machine
+$ conda deactivate              # Exit the Conda Environment
 ```
 
-> Below is not used recently, but retained until more info is needed
-> 
-> Without sudo privileges, you will need to add the binary location to your `PATH` variable.
-> On Linux, this is `~/.local/bin`, and on Windows, this is `AppData\Roaming\Python\bin`.
->
-> ```sh
-> $ echo "export PATH="$PATH:$HOME/.local/bin" >> .bashrc
-> ```
+You may notice many of our Makefile commands can be ran manually.
+
+We not only use Makefile commands to simplify and abstract away many commonly used development commands (especially setting the dev environment via `HKNWEB_MODE='dev'`), but also to sanity check to make sure we don't accidentally modify your main system (see how we call `python` in the Makefile).
 
 Django will also require a working copy of MySQL (or MariaDB) for deployment. Development just needs SQLite3.
 
-
 ## Development
-
-When you `ssh` into your machine, you may access the files with:
-
-(The one below only works if you start from the directory you directly "ssh" to (the "~" directory)
-```
-cd hknweb
-```
-OR
-```
-cd ~/hknweb
-```
-OR
-```
-cd /home/vagrant/hknweb
-```
-
-This folder in the virtual machine is synced with the copy on your computer: edits in one will be instantly transferred to the other. This means you can edit your computer's copy normally with Sublime Text (or some other editor / IDE), and run commands through your terminal's ssh.
-
-
-> Below is not used recently, but retained until more info is needed
-> 
->#### Developing on Debian
-> Our current Vagrant boxes use Ubuntu (hkn-rails uses [`ubuntu/trusty64`][box-trusty64], hknweb uses [`ubuntu/xenial64`][box-xenial64]), but pending changes will switch them over to [`debian/jessie64`][box-jessie64], and later `debian/stretch64` when the OCF completes its Debian upgrade.
->
-> Specifically, Ubuntu has Virtualbox Guest Additions pre-installed, which allows Virtualbox to sync changes.
-> Debian does not come with this installed, so it uses [rsync](https://linux.die.net/man/1/rsync) to do so, but by default it only does it once, on boot (`vagrant up`). To make it automatically do so upon file changes, run:
->
-> ```sh
-> vagrant rsync-auto
-> ```
->
-> Source: https://wiki.debian.org/Teams/Cloud/VagrantBaseBoxes#Shared_folders
-
 
 To run the Django development server (which runs a web server locally), run
 ```sh
-$ make
+$ make dev
 ```
-
-In a Vagrant box, run
-```sh
-$ cd ~/hknweb
-$ make
-```
-
 which will make the web site available at `http://localhost:3000`.
 
 If you would like to access the admin interface in the local web server, run
@@ -162,28 +98,15 @@ If you would like to access the admin interface in the local web server, run
 $ make createsuperuser
 ```
 
-You will be prompted for some login info, after which you should be able to access
-the admin interface with your super user credentials at `http://localhost:3000/admin`.
+You will be prompted for some login info, after which you should be able to access the admin interface with your super user credentials at `http://localhost:3000/admin`.
+
+Usually, any differences in Python code behavior between the Operating Systems are rare. A good rule of thumb is that if you have to use any OS-dependent code, you should consult with someone to see if there are alternatives.
+However, Windows developers have the additional responsibility to make their code Linux-friendly (since our destination OS is Linux on OCF). Therefore, if there is an error on the code on Linux and not Windows, support on Linux takes precedence!
+Unix developers should also try to make their code Windows-friendly for Windows developers. [Example with `strftime`](https://github.com/compserv/hknweb/commit/3dc27dfa7556561b7c244de2c431d3c99ee2eb5a) ... [Fixes made here](https://github.com/compserv/hknweb/commit/2c873ba19fdbb4e936a6910619a90f0b53d01df5)
 
 ## FAQ
 This is a compilation of past errors and how they were solved.
 
-### "[Errno 71] Protocol error 'lib' -> '/home/vagrant/hknweb/.venv/lib64'"
-![image](https://user-images.githubusercontent.com/46059916/140850935-fcef93ba-6ad2-4d63-a133-da959d986a70.png)
-- https://github.com/pypa/pipenv/issues/2084
-- https://stackoverflow.com/questions/24640819/protocol-error-setting-up-virtualenvironment-through-vagrant-on-ubuntu
+### Python won't load on Windows Git Bash
 
-### "VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS"
-```
-There was an error while executing `VBoxManage`, a CLI used by Vagrant
-for controlling VirtualBox. The command and stderr is shown below.
-
-Command: ["startvm", "3e703a10-ae97-4ef6-80fa-bf959a3905dc", "--type", "headless"]
-
-Stderr: VBoxManage.exe: error: Call to WHvSetupPartition failed: ERROR_SUCCESS
-```
-- Running the Command Prompt as Administrator, and then running: `bcdedit /set hypervisorlaunchtype off`
-- https://superuser.com/questions/1502529/call-to-whvsetuppartition-failed-error-success-last-0xc000000d-87-verr-nem-v -> see "Simon"'s response
-
-### M1 Macs
-![image (1)](https://user-images.githubusercontent.com/46059916/140851262-e65a481a-9c0a-4e99-b09f-fe0c98f55194.png)
+Git Bash's Terminal emulator should be `Use Windows' default console window`. Don't use MinTTY. Follow the instructions for reinstalling `Git Bash` in the **Prerequisites** section of this README.
