@@ -6,7 +6,7 @@
     - [[Web 101]]
     - [[Database Management | Database Management System (SQL and Tables Design)]]
 - [[Recommended Onboarding Pacing Schedule]]
-- [[Comprehensive Setup (Forking, Cloning, and Vagrant VM)]]
+- [[Comprehensive Setup (Forking, Cloning, and Dev Environment)]]
 - [[Setup]]
 - [[Django Development Tutorial]]
     - [[Supplemental Django Topics]]
