@@ -30,7 +30,7 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
 
 ### Instructions
 
-Once you've installed the above two programs, clone the repository to your computer:
+Once you've installed and setup the above programs, clone the repository to your computer:
 
 ```sh
 git clone https://github.com/compserv/hknweb
