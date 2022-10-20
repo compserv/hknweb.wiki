@@ -28,7 +28,7 @@ When `Unix` is used, it includes (not limited to) Linux, Windows WSL, and MacOS.
         * Deactivate conda environment with `conda deactivate`
         * Disable automatic `base` environment activation with `conda config --set auto_activate_base false`
 
-### Instructions
+## Instructions
 
 Once you've installed and setup the above programs, clone the repository to your computer:
 
