@@ -1,3 +1,0 @@
-- [[Home]]
-- [[Contribution Procedure]]
-- [[Miscellaneous]]
