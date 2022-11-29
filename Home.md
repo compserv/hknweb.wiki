@@ -14,7 +14,7 @@ For more information, contact compserv@hkn.eecs.berkeley.edu.
 
 We use any `sh` shell e.g. `bash`, `zsh`, etc.
 
-If `conda` is not already available, install [conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html). If you're installing `conda` for the first time, we recommend `Miniconda` over `Anaconda`. 
+If `conda` is not already available, install [conda](https://docs.conda.io/projects/conda/en/stable/user-guide/install/index.html). If you're installing `conda` for the first time, we recommend `Miniconda` over `Anaconda`. If you want to keep your default version of python, run `conda config --set auto_activate_base false`.
 
 ```sh
 # Once `conda` is installed
