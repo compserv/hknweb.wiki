@@ -5,7 +5,7 @@ If you are **new to web development**, check out the [HTML](https://www.w3school
 
 If you are **new to Django**, check out the [Django tutorial](https://www.djangoproject.com/start/).
 
-If you are **new to hknweb**, check out the [Layout](#layout) section and the [[Contribution-Procedure]] page.
+If you are **new to hknweb**, check out the [Layout](#layout) section and the [[Contribution Procedure]] page.
 
 If you are **maintaining hknweb**, check out the [Deployment](#deployment) and [Production maintenance](#production-maintenance) sections and the [[Miscellaneous]] page.
 
@@ -57,18 +57,18 @@ Our deployment pipeline deploys from `compserv/master` to OCF servers using `fab
 conda activate hknweb-dev
 
 # Depending on your ssh setup, this may or may not work for you:
-fab deploy
+HKNWEB_MODE="prod" fab deploy
 
 # If your SSH key to the apphost requires a password to unlock:
-fab --prompt-for-passphrase deploy
+HKNWEB_MODE="prod" fab --prompt-for-passphrase deploy
 
 # If you have no SSH key to the apphost (shame on you), and require password authentication:
-fab --prompt-for-login-password deploy
+HKNWEB_MODE="prod" fab --prompt-for-login-password deploy
 ```
 
 ## Rollback to Past Version
 ```bash
-fab rollback --release <Timestamp of Folder>
+HKNWEB_MODE="prod" fab rollback --release <Timestamp of Folder>
 ```
 
 where the `<Timestamp of Folder>` is the timestamp folder you want to rollback to in `~/hknweb/prod/releases/` (you don't need the full path, just the name of the specific folder inside the "releases" folder). 
