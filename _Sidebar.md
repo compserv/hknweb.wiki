@@ -1,7 +1,3 @@
 - [[Home]]
-- [[Other Software Engineering Useful Topics]]
 - [[Contribution Procedure]]
-- [[Layout]]
-- [[Deployment]]
-- [[Server Administration|sysadmin]]
-- [[For Maintainers]]
+- [[Miscellaneous]]
