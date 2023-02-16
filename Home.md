@@ -39,6 +39,7 @@ $ python manage.py createsuperuser      # Create an admin super user to login as
 $ python manage.py runserver            # Run development server
 $ coverage run                          # Run tests
 $ coverage report                       # Report test coverage
+$ black .                               # Apply file formatting
 ```
 
 </details>
